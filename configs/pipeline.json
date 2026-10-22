@@ -1,0 +1,28 @@
+{
+  "status": "initial numerical contract; no trained weights",
+  "sample_rate_hz": 256,
+  "channels": 18,
+  "montage": null,
+  "stft": {
+    "window": "periodic_hann",
+    "length": 128,
+    "hop": 32,
+    "bins_inclusive": [1, 24],
+    "context_frames": 32,
+    "first_context_samples": 1120,
+    "decision_hop_samples": 256,
+    "center": false,
+    "padding": "none"
+  },
+  "cnn": {
+    "input_chw": [18, 24, 32],
+    "output_channels": [16, 32, 32],
+    "kernel_size": 3,
+    "padding": 1,
+    "se_reduction": 4,
+    "classes": 2
+  },
+  "candidate_cases_not_frozen": ["chb01", "chb03", "chb05", "chb10"],
+  "lane_sweep": [4, 8, 16, 32],
+  "target_clock_mhz": 100
+}

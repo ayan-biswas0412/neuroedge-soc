@@ -1,0 +1,32 @@
+python3 -m unittest discover -s tests -v
+test_convolution_padding_and_one_by_one (test_reference.ReferenceTests.test_convolution_padding_and_one_by_one) ... ok
+test_dft_against_independent_complex_definition (test_reference.ReferenceTests.test_dft_against_independent_complex_definition) ... ok
+test_log_lut_bound (test_reference.ReferenceTests.test_log_lut_bound) ... ok
+test_rounding_and_saturation (test_reference.ReferenceTests.test_rounding_and_saturation) ... ok
+test_stream_chunking_and_ring_wrap (test_reference.ReferenceTests.test_stream_chunking_and_ring_wrap) ... ok
+test_tone_and_silence (test_reference.ReferenceTests.test_tone_and_silence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.193s
+
+OK
+python3 -m scripts.generate_vectors --lanes 4 --output build/p4/vectors.txt
+Generated 512 cases in build/p4/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=4 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p4/test_sce
+build/p4/test_sce build/p4/vectors.txt
+PASS: 512 Python/C++ tile vectors, P=4
+python3 -m scripts.generate_vectors --lanes 8 --output build/p8/vectors.txt
+Generated 506 cases in build/p8/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=8 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p8/test_sce
+build/p8/test_sce build/p8/vectors.txt
+PASS: 506 Python/C++ tile vectors, P=8
+python3 -m scripts.generate_vectors --lanes 16 --output build/p16/vectors.txt
+Generated 503 cases in build/p16/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=16 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p16/test_sce
+build/p16/test_sce build/p16/vectors.txt
+PASS: 503 Python/C++ tile vectors, P=16
+python3 -m scripts.generate_vectors --lanes 32 --output build/p32/vectors.txt
+Generated 502 cases in build/p32/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=32 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p32/test_sce
+build/p32/test_sce build/p32/vectors.txt
+PASS: 502 Python/C++ tile vectors, P=32

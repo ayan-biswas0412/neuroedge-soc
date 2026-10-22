@@ -1,0 +1,11 @@
+name: Reference and MAC tile tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run numerical tests and all lane counts
+        run: make test PYTHON=python3 CXX=g++

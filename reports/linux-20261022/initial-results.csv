@@ -1,0 +1,13 @@
+metric,value,unit,scope,evidence
+python_reference_tests,6,passed,host,docs/linux-validation.md
+host_vectors_p4,512,passed,host,docs/linux-validation.md
+host_vectors_p8,506,passed,host,docs/linux-validation.md
+host_vectors_p16,503,passed,host,docs/linux-validation.md
+host_vectors_p32,502,passed,host,docs/linux-validation.md
+hls_csim_vectors_p16,503,passed,HLS C simulation,hls_p16_run.log
+hls_dsp_p16,16,count,HLS estimate,sce_dot_csynth.rpt
+hls_lut_p16,2854,count,HLS estimate,sce_dot_csynth.rpt
+hls_ff_p16,952,count,HLS estimate,sce_dot_csynth.rpt
+hls_internal_bram18k_p16,0,count,compute tile only,sce_dot_csynth.rpt
+hls_clock_target,10,ns,HLS constraint,sce_dot_csynth.rpt
+hls_clock_estimate,6.112,ns,HLS estimate not post-route,sce_dot_csynth.rpt
