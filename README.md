@@ -17,6 +17,7 @@ with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 These results cover the compute tile only. Full SoC integration, post-route timing,
 trained-model accuracy, and board validation remain pending.
 
+- [Engineering PowerPoint: pipeline diagrams and HW/SW partitions](output/presentations/NeuroEdge_Engineering_Review_v2.pptx)
 - [PowerPoint: implementation and initial results](output/presentations/NeuroEdge_Initial_Results_v2.pptx)
 - [Synthesis report](reports/linux-20261022/sce_dot_csynth.rpt)
 - [Machine-readable results](reports/linux-20261022/initial-results.csv)
