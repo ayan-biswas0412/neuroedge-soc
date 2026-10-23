@@ -1,0 +1,86 @@
+{
+  "arithmetic_vectors": {
+    "by_operation": {
+      "requantize": 842,
+      "round_shift": 638,
+      "saturate": 566
+    },
+    "count": 2046,
+    "sha256": "dcc26523f2392e37cab6017fb3c4f8a9016af1fdc94f2c7ada0d233b4baf16a4"
+  },
+  "base_commit": "5dc6d2d105acf7fa5a9ed986a11ac1ce0a9a982d",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-m",
+        "scripts.arithmetic_vectors",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "test",
+        "PYTHON=/opt/homebrew/opt/python@3.13/bin/python3.13"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "compiler": "Apple clang version 15.0.0 (clang-1500.3.9.4)",
+    "executable": "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "platform": "macOS-14.4-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 16.0.0 (clang-1600.0.26.6)]"
+  },
+  "generated_utc": "2026-10-23T02:44:42.879808+00:00",
+  "ladder": {
+    "V0": "PARTIAL",
+    "V1": "NOT RUN",
+    "V2": "NOT RUN",
+    "V3": "NOT RUN",
+    "V4": "NOT RUN"
+  },
+  "native_mac_batches": [
+    {
+      "cases": 512,
+      "lanes": 4
+    },
+    {
+      "cases": 506,
+      "lanes": 8
+    },
+    {
+      "cases": 503,
+      "lanes": 16
+    },
+    {
+      "cases": 502,
+      "lanes": 32
+    }
+  ],
+  "python_tests": [
+    13
+  ],
+  "scope": "Python arithmetic primitives, partial V0",
+  "source_sha256": {
+    ".github/workflows/reference-tests.yml": "41fe9220cf43c7cb20e6e816869661cbb676d4bf145b057825bf1f1e34683974",
+    "Makefile": "28ff7e4899f850d2ca31070106f815f56f34b0d7590b37c4699d7b4a4a21a535",
+    "docs/blocks/arithmetic-v0.1.0.md": "5dc52e7da1a6298c0c9ae90aed1b704a7ccd7ac4ebe89f825dccf9303e3ac535",
+    "docs/verification-plan.md": "a3f720fff96786e7a6ec1b320aa97e4889473519c1638789ab4a6dd99d989b2e",
+    "hardware/sce_dot.cpp": "3b436fcc5688febcef9e7a19730c50101b23ca6b0facd7487e5947183f9e1bfa",
+    "hardware/sce_dot.hpp": "064281c3a60839960a5b07d07e710f262090adb7050147333b9873a975bb85d3",
+    "hardware/test_sce.cpp": "516e7f96c767e60a246ed004145dd6f723f906df6b708eab403bdf9fc308aefe",
+    "neuroedge/fixedpoint.py": "65fc07dc932ec5bb77f77681be3f29d3ff43f511dc910a7c222eddee5ce9ef8f",
+    "neuroedge/reference.py": "6f54ef04bb8453be4fa1b294b026b42e8c1f02efa5d03d1fd004705d7c368757",
+    "scripts/arithmetic_vectors.py": "7090a4a30aa81c90428162bc35765af7bf41196348f7110647b9c9b3bfb5d910",
+    "scripts/generate_vectors.py": "d3dd332fe1407d395762d79230ae3ce413d93a411477557524e6d09375ddbbfe",
+    "scripts/verify_version.py": "bdebc4695b312a40f5d8d2912c380f2ad275a5ca601d8d31abe1730b0c7da643",
+    "tests/test_fixedpoint.py": "ff7ca31a766af77786038c7d99297fa464b541b8a2adeb77a1371f89f168a4bc",
+    "tests/test_reference.py": "c1094e2bf5abbc59fd61905d705b7772cce09394664bd3eb8ae348506c30014f",
+    "verification/vectors/arithmetic-v0.1.0.jsonl": "dcc26523f2392e37cab6017fb3c4f8a9016af1fdc94f2c7ada0d233b4baf16a4"
+  },
+  "status": "PASS",
+  "version": "v0.1.0"
+}

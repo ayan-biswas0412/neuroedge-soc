@@ -4,7 +4,30 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
-## Initial results (October 22, 2026)
+## Versioned Python-first development
+
+Each block gets its own implementation, verification report, and PR. Complete
+Python validation before starting the RTL sequence. Existing HLS results below
+remain prototype evidence.
+
+Current version: **v0.1.0 — fixed-point arithmetic** (13 Python tests passed,
+2,046 frozen arithmetic vectors, 73,737 independent rounding comparisons).
+
+- [Block contract](docs/blocks/arithmetic-v0.1.0.md)
+- [Verification plan and version sequence](docs/verification-plan.md)
+- [Generated verification report](reports/verification/v0.1.0/report.md)
+- [Machine-readable evidence and source hashes](reports/verification/v0.1.0/results.json)
+
+Run from the repository root to regenerate the report and raw logs:
+
+```sh
+python3 -m scripts.verify_version --output build/verification/v0.1.0
+```
+
+The runner also checks the existing C++ MAC regression. CI uploads the generated
+report on every push and PR. V0 is partial; V1–V4 are not completed by this version.
+
+## Historical prototype results (October 22, 2026)
 
 | Check | Result |
 |---|---|
