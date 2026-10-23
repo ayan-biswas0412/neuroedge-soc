@@ -164,9 +164,21 @@ flow(s,[['Data + training','Freeze montage and splits\nTrain compact SE-CNN\nCal
 txt(s,'Existing assets that support these steps',56,508,1168,45,30,C.teal,true);
 txt(s,'Integer reference primitives, golden-vector generator, tested C++ tile, HLS scripts and synthesis reports',56,568,1140,80,27);
 
+// 18. Reproduce the existing build and inspect its output.
+s=slide('How to run the project and see results','No FPGA board is required for these tests. Run each command in the terminal shown.', 'Sources: Makefile, hardware/run_hls.tcl, docs/linux-validation.md and the verified local/remote project paths. Run the Mac commands in Terminal on the current Mac. Run ssh from the Mac, then the following Linux commands in that SSH session. make test regenerates all vectors including P=16 before HLS. The remote login already exposes Vitis HLS 2023.2 in PATH. If necessary use /package/eda/xilinx/Vitis_HLS/2023.2/bin/vitis_hls. After HLS completes, run less build/hls_p16/solution1/syn/report/sce_dot_csynth.rpt from the remote repository root. Existing reports are also committed under reports/linux-20261022/. Synthetic tests do not classify real EEG or measure board latency. The -1 speed grade remains a preliminary synthesis assumption.');
+txt(s,'1. Host tests on your Mac',56,174,780,40,29,C.teal,true);
+txt(s,'cd /Users/ayanbiswas/Documents/ChatGPT/soc-project\nmake test',56,222,810,70,24);
+txt(s,'Expected output\n6 tests: OK\n4 vector batches: PASS',904,174,320,120,24,C.teal,true);
+txt(s,'2. HLS simulation and synthesis on Linux',56,315,830,40,29,C.blue,true);
+txt(s,'ssh 695r26@ececomp4.ecn.purdue.edu\ncd ~/neuroedge-soc-20261022\nmake test PYTHON=/usr/bin/python3 CXX=/usr/bin/g++\nexport FPGA_PART=xc7s50csga324-1\nexport SCE_LANES=16 RUN_SYNTH=1\nvitis_hls -f hardware/run_hls.tcl',56,363,820,180,23);
+txt(s,'Expected output\n503 vectors: PASS\nSynthesis completes\n16 DSP, 2,854 LUT\n952 FF, 6.112 ns estimate',904,363,320,175,24,C.blue,true);
+txt(s,'3. Read the newly generated Linux synthesis report',56,558,1168,40,27,C.ink,true);
+txt(s,'less build/hls_p16/solution1/syn/report/sce_dot_csynth.rpt',56,596,1168,32,24);
+txt(s,'Run less from the Linux project folder. Press q to exit. Tests use synthetic inputs.',56,648,1120,28,22,C.gray);
+
 for(let i=0;i<p.slides.items.length;i++){const blob=await p.export({slide:p.slides.items[i],format:'png',scale:1});await fs.writeFile(path.join(dir,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await blob.arrayBuffer()));}
 const candidate=path.join(dir,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(candidate);
-const final=path.join(root,'output/presentations/NeuroEdge_Engineering_Review_v2.pptx');
+const final=path.join(root,'output/presentations/NeuroEdge_Engineering_Review_v3.pptx');
 const owners=[4,11,16];
-const receipt=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:final,pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit',...owners.flatMap(n=>['--require-native-table-slide',String(n)])],fontPolicy:{basis:'design',families:[font]},requiredNativeTableOwnerSlides:owners,verifyArtifactToolImport:true,receiptPath:path.join(dir,'validation-v2.json')});
+const receipt=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:final,pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit',...owners.flatMap(n=>['--require-native-table-slide',String(n)])],fontPolicy:{basis:'design',families:[font]},requiredNativeTableOwnerSlides:owners,verifyArtifactToolImport:true,receiptPath:path.join(dir,'validation-v3.json')});
 console.log(JSON.stringify({final:receipt.finalPath,layout:receipt.presentationLayout}));

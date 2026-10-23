@@ -1,6 +1,6 @@
 # Engineering review presentation
 
-[Open the diagram-based PowerPoint](../output/presentations/NeuroEdge_Engineering_Review_v2.pptx).
+[Open the diagram-based PowerPoint](../output/presentations/NeuroEdge_Engineering_Review_v3.pptx).
 
 The deck distinguishes four kinds of evidence:
 
@@ -29,6 +29,7 @@ The deck distinguishes four kinds of evidence:
 15. Validation evidence and pending stages
 16. Initial HLS results and limitations
 17. Work remaining for C0 and C1
+18. Exact Mac/Linux run commands, expected output and report location
 
 Diagrams, text and tables are editable in PowerPoint. Source references appear in
 speaker notes. The paper's Section III-A specifies non-overlapping four-second
