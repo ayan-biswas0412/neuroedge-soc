@@ -21,6 +21,8 @@ jobs:
         run: python -m scripts.verify_block --version v0.4.0
       - name: Verify v0.5.0
         run: python -m scripts.verify_block --version v0.5.0
+      - name: Verify v0.6.0
+        run: python -m scripts.verify_block --version v0.6.0
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
