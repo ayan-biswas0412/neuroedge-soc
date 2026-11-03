@@ -1,0 +1,105 @@
+{
+  "artifacts_sha256": {
+    "vectors.json": "f0e7a06f2d726a54484cc5a1c69f39c8f53fca4f0aafa46946ad20fd1b968d1b"
+  },
+  "base_commit": "924de968bf64dd1528ab5632e78d8551bacb37d4",
+  "commands": [
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.arithmetic_vectors",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "test",
+        "PYTHON=/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "scripts.convolution_evidence.evidence"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "platform": "macOS-14.4-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 16.0.0 (clang-1600.0.26.6)]"
+  },
+  "generated_utc": "2026-10-23T03:02:37.216065+00:00",
+  "ladder": {
+    "V0": "PARTIAL",
+    "V1": "NOT RUN",
+    "V2": "NOT RUN",
+    "V3": "NOT RUN",
+    "V4": "NOT RUN"
+  },
+  "measurements": {
+    "independent_accumulator_comparisons": 210,
+    "input_shape": [
+      3,
+      6,
+      7
+    ],
+    "max_abs_accumulator": 77995,
+    "mismatches": 0,
+    "output_shape": [
+      5,
+      6,
+      7
+    ]
+  },
+  "scope": "INT8 convolution and per-channel post-ops",
+  "source_sha256": {
+    ".github/pull_request_template.md": "10650d3f10e4e606ae959c33a6a54f2365a96a8a22bfa115da4d87085a71a331",
+    ".github/workflows/reference-tests.yml": "d5d80b7aad6d3c1404ad3cd20dd4c76f24b345be3f4565fa744323488a93d559",
+    "Makefile": "28ff7e4899f850d2ca31070106f815f56f34b0d7590b37c4699d7b4a4a21a535",
+    "configs/dft-q15.json": "0d1162bbfc444aecf235cad974b501e689ea36214c1d0efcee5763bb6f440d95",
+    "configs/filter-v0.2.0.json": "efade99aa7df020211b3c181728f7f9e7b7dd380368b580b0b9460d51d9f078b",
+    "configs/pipeline.json": "2b9c4472004159e8b126f7ebcaccf6bef3a5d7a478bbecb99ba2132a9d8037c2",
+    "docs/blocks/arithmetic-v0.1.0.md": "5dc52e7da1a6298c0c9ae90aed1b704a7ccd7ac4ebe89f825dccf9303e3ac535",
+    "docs/blocks/convolution-v0.5.0.md": "aa1a5a36f2395a4df4742f3085f0bb7cdfb077532c932172997a5bea4c90d587",
+    "docs/blocks/features-v0.4.0.md": "a33e3c837ecc12ab26bb864902b15d551bca2c6beb11464a5fa9790239b37757",
+    "docs/blocks/filter-v0.2.0.md": "62266f4e345f60ab8c35d413e7a41b0df8b9ec1ad3deea5b6daba236b05d38f3",
+    "docs/blocks/stft-v0.3.0.md": "a59d36078886a2ac2bea82859d83891cb168140e43b76d4ccbc9c8d12d061efa",
+    "hardware/run_hls.tcl": "961d3c38fb96202878048aa2f11de68e4cbc8fc0be41d8b2f3765d19fe5b5ec9",
+    "hardware/sce_dot.cpp": "3b436fcc5688febcef9e7a19730c50101b23ca6b0facd7487e5947183f9e1bfa",
+    "hardware/sce_dot.hpp": "064281c3a60839960a5b07d07e710f262090adb7050147333b9873a975bb85d3",
+    "hardware/test_sce.cpp": "516e7f96c767e60a246ed004145dd6f723f906df6b708eab403bdf9fc308aefe",
+    "neuroedge/__init__.py": "2c1f413338e8b4f38250cbfa2d15ab71b0af57f98a0afea57af391b457de63b7",
+    "neuroedge/convolution.py": "53028ed614a830815b30d28f33fa42cdc96f87aaa0c520782a8ed3b06c0ab2f3",
+    "neuroedge/features.py": "26917ebc71364178aa0fc7a2800426baba9bdcc7fb205e3e97fc2b748d24459d",
+    "neuroedge/filtering.py": "308488bb6ecf150a2ac02878c270f92b70500b1de66b8cfa32ff798810565a30",
+    "neuroedge/fixedpoint.py": "65fc07dc932ec5bb77f77681be3f29d3ff43f511dc910a7c222eddee5ce9ef8f",
+    "neuroedge/reference.py": "6f54ef04bb8453be4fa1b294b026b42e8c1f02efa5d03d1fd004705d7c368757",
+    "neuroedge/spectral.py": "a7914c264aedb980635b71e467be218775f88bd973fcc698019b8e826f973d7e",
+    "neuroedge/tensors.py": "060cf2f970a06fc387a655e43a7dff937dd1d922e369f29ef83fb82bfe298c7f",
+    "requirements-verification.txt": "983665a6331eda07ab1f4b23ef92d66f4b024c27b360ee0e7420511ef3b28c64",
+    "scripts/arithmetic_vectors.py": "7090a4a30aa81c90428162bc35765af7bf41196348f7110647b9c9b3bfb5d910",
+    "scripts/build_engineering_deck.mjs": "c263930023a02a0f4c3bea6a4d34067bfc92c20d7e279d5731836a5a81eb9520",
+    "scripts/build_presentation.mjs": "3f985fd97940461f0a8d8ac4f8103b8615c352aab948aa031918f924befb3d9b",
+    "scripts/convolution_evidence.py": "a4e7760cf2d6b4b71f4f8d7bda84af9d251df0b60f561b635ec81d9cf196df4f",
+    "scripts/design_filter.py": "fc991e0ec34fd33999adfb0c855c7670ebfd50c15aa31a7b3e5dcbc4cd2cfa3c",
+    "scripts/feature_evidence.py": "ba00fd6806c15be2015eda86bd32d1d5f1c232348220af3046605ca325d60e86",
+    "scripts/filter_evidence.py": "6c60001c970858ef25f0f93b9ba4b88c34108e2632bfe294b71c88523e10c2cd",
+    "scripts/generate_vectors.py": "d3dd332fe1407d395762d79230ae3ce413d93a411477557524e6d09375ddbbfe",
+    "scripts/spectral_evidence.py": "66212f1e0ea5c76997a1f484c216583b752563205f383dda1cdb7fcf61674059",
+    "scripts/verify_block.py": "c59c0e657deeb4c9fd87e94e7a4c2904bce2d54df7adf66d642b2a0abe780f38",
+    "scripts/verify_version.py": "bdebc4695b312a40f5d8d2912c380f2ad275a5ca601d8d31abe1730b0c7da643",
+    "tests/test_convolution.py": "c62979d787122e5e5fb84915e57cd12f414be16de5f4403b01a55ab8ee84b8dd",
+    "tests/test_features.py": "cd6fda746bbae0cb983a388288cc6e548068b10f4ea9bbcd7a4fa9ec7d8edced",
+    "tests/test_filtering.py": "32d0b787704a264b1833f8ab4b4d8028b643205166599a51ee68f16b928fa214",
+    "tests/test_fixedpoint.py": "ff7ca31a766af77786038c7d99297fa464b541b8a2adeb77a1371f89f168a4bc",
+    "tests/test_reference.py": "c1094e2bf5abbc59fd61905d705b7772cce09394664bd3eb8ae348506c30014f",
+    "tests/test_spectral.py": "c6d3696a9216dba4f99590d66b442401a2f008dcc8e945675e812b206182a6e9",
+    "verification/vectors/arithmetic-v0.1.0.jsonl": "dcc26523f2392e37cab6017fb3c4f8a9016af1fdc94f2c7ada0d233b4baf16a4"
+  },
+  "status": "PASS",
+  "version": "v0.5.0"
+}

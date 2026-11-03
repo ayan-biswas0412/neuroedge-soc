@@ -23,8 +23,8 @@ pipeline while making the following previously unspecified details explicit.
   variance offset and INT8 feature scale/zero point must be added before training
   deployment equivalence can be claimed.
 
-The filter, notch, physical-unit-to-INT16 scaling, filter startup state and training
-normalization are still open. Freeze their coefficients and arithmetic before
+Filter, notch, physical scaling and startup are now specified in
+[the v0.2.0 contract](blocks/filter-v0.2.0.md). Training normalization is still open. Freeze their coefficients and arithmetic before
 producing real EEG golden vectors. Do not silently update variance on test data.
 
 ## CNN contract (partial reference)

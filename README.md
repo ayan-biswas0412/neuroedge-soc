@@ -4,7 +4,33 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
-## Initial results (October 22, 2026)
+## Versioned Python-first development
+
+Each block gets its own implementation, verification report, and PR. Complete
+Python validation before starting the RTL sequence. Existing HLS results below
+remain prototype evidence.
+
+Current version: **v0.2.0 — sample scaling and causal fixed-point filtering**.
+The arithmetic foundation retains 2,046 vectors and 73,737 rounding comparisons.
+
+- [Filter contract](docs/blocks/filter-v0.2.0.md)
+- [Filter verification report](reports/verification/v0.2.0/report.md)
+
+- [Block contract](docs/blocks/arithmetic-v0.1.0.md)
+- [Verification plan and version sequence](docs/verification-plan.md)
+- [Generated verification report](reports/verification/v0.1.0/report.md)
+- [Machine-readable evidence and source hashes](reports/verification/v0.1.0/results.json)
+
+Run from the repository root to regenerate the report and raw logs:
+
+```sh
+python3 -m scripts.verify_version --output build/verification/v0.1.0
+```
+
+The runner also checks the existing C++ MAC regression. CI uploads the generated
+report on every push and PR. V0 is partial; V1–V4 are not completed by this version.
+
+## Historical prototype results (October 22, 2026)
 
 | Check | Result |
 |---|---|
@@ -25,10 +51,15 @@ trained-model accuracy, and board validation remain pending.
 
 ## Run now (macOS or Linux)
 
-Requires Python 3.6+, a C++14 compiler, and make (tested with Python 3.6.8 on Linux and 3.13.5 on macOS). No Python packages required.
+Requires Python 3.13, a C++14 compiler, and make. Install numerical verification
+dependencies in a virtual environment; deployed integer primitives themselves
+remain dependency-free.
 
 ```sh
-make test
+python3 -m venv build/venv
+. build/venv/bin/activate
+pip install -r requirements-verification.txt
+python -m scripts.verify_block --version v0.2.0
 ```
 
 This runs numerical tests and Python/C++ comparisons at P=4,8,16,32. It uses
@@ -41,7 +72,7 @@ Implemented:
 - Parameterized shared dot-product tile and deterministic cross-language vectors.
 - A starting Vitis HLS C-simulation script and optional synthesis step.
 
-Not yet implemented: EDF ingestion, filtering, training, calibrated full inference,
+Not yet implemented: EDF ingestion, training, calibrated full inference,
 SE/pooling hardware, complete SCE scheduling/interfaces, MicroBlaze firmware,
 Vivado block designs, DMA, or board validation. No accuracy or speedup is measured.
 

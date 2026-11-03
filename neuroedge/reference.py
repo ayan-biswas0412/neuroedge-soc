@@ -9,23 +9,8 @@ CONTEXT_FRAMES = 32
 LOG2_Q8 = tuple(round(256 * math.log2(1 + i / 16)) for i in range(16))
 
 
-def saturate(value, bits):
-    return max(-(1 << (bits - 1)), min((1 << (bits - 1)) - 1, int(value)))
-
-
-def round_shift(value, shift):
-    """Nearest, ties away from zero; negative shift means exact left shift."""
-    if shift <= 0:
-        return value << -shift
-    magnitude = (abs(value) + (1 << (shift - 1))) >> shift
-    return -magnitude if value < 0 else magnitude
-
-
-def requantize(value, multiplier, shift, relu=False):
-    if multiplier < 0:
-        raise ValueError('multiplier must be nonnegative')
-    result = saturate(round_shift(value * multiplier, shift), 8)
-    return max(0, result) if relu else result
+# Compatibility exports: existing callers retain the same valid-input results.
+from .fixedpoint import saturate, round_shift, requantize
 
 
 def dft_kernels():

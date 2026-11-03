@@ -1,0 +1,57 @@
+$ /Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m scripts.arithmetic_vectors --check
+PASS: committed arithmetic fixture is reproducible
+
+$ make test PYTHON=/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python
+/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m unittest discover -s tests -v
+test_calibration_frozen_and_feature_clipping (test_features.FeatureTests.test_calibration_frozen_and_feature_clipping) ... ok
+test_log_dynamic_range_error_and_monotonicity (test_features.FeatureTests.test_log_dynamic_range_error_and_monotonicity) ... ok
+test_spectrogram_error_against_float (test_features.FeatureTests.test_spectrogram_error_against_float) ... ok
+test_variance_exact_population_and_train_guard (test_features.FeatureTests.test_variance_exact_population_and_train_guard) ... ok
+test_chunk_reset_and_channel_isolation (test_filtering.FilterTests.test_chunk_reset_and_channel_isolation) ... ok
+test_float_reference_impulse_dc_tones_random (test_filtering.FilterTests.test_float_reference_impulse_dc_tones_random) ... ok
+test_fullscale_stress_and_output_clipping (test_filtering.FilterTests.test_fullscale_stress_and_output_clipping) ... ok
+test_invalid_chunk_does_not_mutate_state (test_filtering.FilterTests.test_invalid_chunk_does_not_mutate_state) ... ok
+test_quantized_poles_stable_and_response (test_filtering.FilterTests.test_quantized_poles_stable_and_response) ... ok
+test_scaling_ties_clipping (test_filtering.FilterTests.test_scaling_ties_clipping) ... ok
+test_exhaustive_rounding_against_fraction_oracle (test_fixedpoint.FixedPointTests.test_exhaustive_rounding_against_fraction_oracle) ... ok
+test_exported_vectors_against_independent_oracle (test_fixedpoint.FixedPointTests.test_exported_vectors_against_independent_oracle) ... ok
+test_invalid_domains_are_rejected (test_fixedpoint.FixedPointTests.test_invalid_domains_are_rejected) ... ok
+test_reference_compatibility_exports (test_fixedpoint.FixedPointTests.test_reference_compatibility_exports) ... ok
+test_requantization_order_and_extremes (test_fixedpoint.FixedPointTests.test_requantization_order_and_extremes) ... ok
+test_saturation_boundaries_all_supported_widths (test_fixedpoint.FixedPointTests.test_saturation_boundaries_all_supported_widths) ... ok
+test_vector_regeneration_has_no_drift (test_fixedpoint.FixedPointTests.test_vector_regeneration_has_no_drift) ... ok
+test_convolution_padding_and_one_by_one (test_reference.ReferenceTests.test_convolution_padding_and_one_by_one) ... ok
+test_dft_against_independent_complex_definition (test_reference.ReferenceTests.test_dft_against_independent_complex_definition) ... ok
+test_log_lut_bound (test_reference.ReferenceTests.test_log_lut_bound) ... ok
+test_rounding_and_saturation (test_reference.ReferenceTests.test_rounding_and_saturation) ... ok
+test_stream_chunking_and_ring_wrap (test_reference.ReferenceTests.test_stream_chunking_and_ring_wrap) ... ok
+test_tone_and_silence (test_reference.ReferenceTests.test_tone_and_silence) ... ok
+test_bad_input_atomic_and_empty (test_spectral.SpectralTests.test_bad_input_atomic_and_empty) ... ok
+test_components_against_scipy_with_derived_bound (test_spectral.SpectralTests.test_components_against_scipy_with_derived_bound) ... ok
+test_frozen_coefficients (test_spectral.SpectralTests.test_frozen_coefficients) ... ok
+test_stream_boundaries_chunking_reset_and_overlap (test_spectral.SpectralTests.test_stream_boundaries_chunking_reset_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.265s
+
+OK
+/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m scripts.generate_vectors --lanes 4 --output build/p4/vectors.txt
+Generated 512 cases in build/p4/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=4 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p4/test_sce
+build/p4/test_sce build/p4/vectors.txt
+PASS: 512 Python/C++ tile vectors, P=4
+/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m scripts.generate_vectors --lanes 8 --output build/p8/vectors.txt
+Generated 506 cases in build/p8/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=8 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p8/test_sce
+build/p8/test_sce build/p8/vectors.txt
+PASS: 506 Python/C++ tile vectors, P=8
+/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m scripts.generate_vectors --lanes 16 --output build/p16/vectors.txt
+Generated 503 cases in build/p16/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=16 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p16/test_sce
+build/p16/test_sce build/p16/vectors.txt
+PASS: 503 Python/C++ tile vectors, P=16
+/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python -m scripts.generate_vectors --lanes 32 --output build/p32/vectors.txt
+Generated 502 cases in build/p32/vectors.txt
+c++ -std=c++14 -Wall -Wextra -Werror -O2 -DSCE_LANES=32 hardware/sce_dot.cpp hardware/test_sce.cpp -o build/p32/test_sce
+build/p32/test_sce build/p32/vectors.txt
+PASS: 502 Python/C++ tile vectors, P=32
