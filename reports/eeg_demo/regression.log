@@ -1,0 +1,39 @@
+test_accumulator_overflow_and_invalid_shapes (test_convolution.ConvTests.test_accumulator_overflow_and_invalid_shapes) ... ok
+test_float_parameter_quantization_and_postops (test_convolution.ConvTests.test_float_parameter_quantization_and_postops) ... ok
+test_scipy_oracle_shapes_borders_stride_and_odd_channels (test_convolution.ConvTests.test_scipy_oracle_shapes_borders_stride_and_odd_channels) ... ok
+test_calibration_frozen_and_feature_clipping (test_features.FeatureTests.test_calibration_frozen_and_feature_clipping) ... ok
+test_log_dynamic_range_error_and_monotonicity (test_features.FeatureTests.test_log_dynamic_range_error_and_monotonicity) ... ok
+test_spectrogram_error_against_float (test_features.FeatureTests.test_spectrogram_error_against_float) ... ok
+test_variance_exact_population_and_train_guard (test_features.FeatureTests.test_variance_exact_population_and_train_guard) ... ok
+test_chunk_reset_and_channel_isolation (test_filtering.FilterTests.test_chunk_reset_and_channel_isolation) ... ok
+test_float_reference_impulse_dc_tones_random (test_filtering.FilterTests.test_float_reference_impulse_dc_tones_random) ... ok
+test_fullscale_stress_and_output_clipping (test_filtering.FilterTests.test_fullscale_stress_and_output_clipping) ... ok
+test_invalid_chunk_does_not_mutate_state (test_filtering.FilterTests.test_invalid_chunk_does_not_mutate_state) ... ok
+test_quantized_poles_stable_and_response (test_filtering.FilterTests.test_quantized_poles_stable_and_response) ... ok
+test_scaling_ties_clipping (test_filtering.FilterTests.test_scaling_ties_clipping) ... ok
+test_exhaustive_rounding_against_fraction_oracle (test_fixedpoint.FixedPointTests.test_exhaustive_rounding_against_fraction_oracle) ... ok
+test_exported_vectors_against_independent_oracle (test_fixedpoint.FixedPointTests.test_exported_vectors_against_independent_oracle) ... ok
+test_invalid_domains_are_rejected (test_fixedpoint.FixedPointTests.test_invalid_domains_are_rejected) ... ok
+test_reference_compatibility_exports (test_fixedpoint.FixedPointTests.test_reference_compatibility_exports) ... ok
+test_requantization_order_and_extremes (test_fixedpoint.FixedPointTests.test_requantization_order_and_extremes) ... ok
+test_saturation_boundaries_all_supported_widths (test_fixedpoint.FixedPointTests.test_saturation_boundaries_all_supported_widths) ... ok
+test_vector_regeneration_has_no_drift (test_fixedpoint.FixedPointTests.test_vector_regeneration_has_no_drift) ... ok
+test_global_sums_rounding_and_extremes (test_pooling.PoolTests.test_global_sums_rounding_and_extremes) ... ok
+test_invalid_pool_policy (test_pooling.PoolTests.test_invalid_pool_policy) ... ok
+test_numpy_oracle_odd_sizes_and_overlapping_windows (test_pooling.PoolTests.test_numpy_oracle_odd_sizes_and_overlapping_windows) ... ok
+test_prepool_squeeze_is_not_postpool_squeeze (test_pooling.PoolTests.test_prepool_squeeze_is_not_postpool_squeeze) ... ok
+test_convolution_padding_and_one_by_one (test_reference.ReferenceTests.test_convolution_padding_and_one_by_one) ... ok
+test_dft_against_independent_complex_definition (test_reference.ReferenceTests.test_dft_against_independent_complex_definition) ... ok
+test_log_lut_bound (test_reference.ReferenceTests.test_log_lut_bound) ... ok
+test_rounding_and_saturation (test_reference.ReferenceTests.test_rounding_and_saturation) ... ok
+test_stream_chunking_and_ring_wrap (test_reference.ReferenceTests.test_stream_chunking_and_ring_wrap) ... ok
+test_tone_and_silence (test_reference.ReferenceTests.test_tone_and_silence) ... ok
+test_bad_input_atomic_and_empty (test_spectral.SpectralTests.test_bad_input_atomic_and_empty) ... ok
+test_components_against_scipy_with_derived_bound (test_spectral.SpectralTests.test_components_against_scipy_with_derived_bound) ... ok
+test_frozen_coefficients (test_spectral.SpectralTests.test_frozen_coefficients) ... ok
+test_stream_boundaries_chunking_reset_and_overlap (test_spectral.SpectralTests.test_stream_boundaries_chunking_reset_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.359s
+
+OK

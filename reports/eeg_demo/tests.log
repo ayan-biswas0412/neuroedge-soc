@@ -1,0 +1,10 @@
+test_context_boundaries_and_no_future_leakage (test_pipeline.PipelineTests.test_context_boundaries_and_no_future_leakage) ... ok
+test_frontend_causal_and_spectral_shapes (test_pipeline.PipelineTests.test_frontend_causal_and_spectral_shapes) ... ok
+test_model_trace_reconstructs_every_stage (test_pipeline.PipelineTests.test_model_trace_reconstructs_every_stage) ... ok
+test_newest_interval_labels_and_threshold_warmup (test_pipeline.PipelineTests.test_newest_interval_labels_and_threshold_warmup) ... ok
+test_split_isolation_and_annotation_count (test_pipeline.PipelineTests.test_split_isolation_and_annotation_count) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.454s
+
+OK
