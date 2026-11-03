@@ -54,5 +54,13 @@
     "code_cells": 9,
     "output_items": 16,
     "sha256": "250978f9489d833c098a1a4010271745d65e42682d83f03154286bb2873e967a"
+  },
+  {
+    "version": "v0.8.0",
+    "path": "notebooks/v0.8.0_pipeline.ipynb",
+    "executed": true,
+    "code_cells": 10,
+    "output_items": 19,
+    "sha256": "7aa4938e4d96e2199b2b2b8bed3d6a5eea40ce4a888344f7dc7e86f4ca71d55f"
   }
 ]
