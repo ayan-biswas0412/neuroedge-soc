@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BLOCKS = {'v0.6.0': ('scripts.pooling_evidence', 'Max/average/global pooling'), 'v0.5.0': ('scripts.convolution_evidence', 'INT8 convolution and per-channel post-ops'), 'v0.4.0': ('scripts.feature_evidence', 'Power/log2 and training-only feature calibration'), 'v0.3.0': ('scripts.spectral_evidence', 'Windowed DFT/STFT and multichannel streaming context'), 'v0.2.0': ('scripts.filter_evidence', 'Sample scaling and causal fixed-point filters')}
+BLOCKS = {'v0.7.0': ('scripts.se_evidence', 'Squeeze/excitation and fixed-point gate scaling'), 'v0.6.0': ('scripts.pooling_evidence', 'Max/average/global pooling'), 'v0.5.0': ('scripts.convolution_evidence', 'INT8 convolution and per-channel post-ops'), 'v0.4.0': ('scripts.feature_evidence', 'Power/log2 and training-only feature calibration'), 'v0.3.0': ('scripts.spectral_evidence', 'Windowed DFT/STFT and multichannel streaming context'), 'v0.2.0': ('scripts.filter_evidence', 'Sample scaling and causal fixed-point filters')}
 
 
 def main():

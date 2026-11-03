@@ -4,13 +4,21 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
+## Step-by-step Jupyter notebooks
+
+Start with [the executed v0.7.0 pipeline notebook](notebooks/v0.7.0_pipeline.ipynb).
+It shows synthetic input → filtering → STFT → INT8 features → convolution →
+pooling → squeeze/excitation, with plots and intermediate values.
+[Notebook index and run instructions](notebooks/README.md).
+Weights are currently untrained; these outputs verify computation, not seizure accuracy.
+
 ## Versioned Python-first development
 
 Each block gets its own implementation, verification report, and PR. Complete
 Python validation before starting the RTL sequence. Existing HLS results below
 remain prototype evidence.
 
-Current version: **v0.2.0 — sample scaling and causal fixed-point filtering**.
+Current version: **v0.7.0 — squeeze/excitation and executed pipeline notebooks**.
 The arithmetic foundation retains 2,046 vectors and 73,737 rounding comparisons.
 
 - [Filter contract](docs/blocks/filter-v0.2.0.md)
