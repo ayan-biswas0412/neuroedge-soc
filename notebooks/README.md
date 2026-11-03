@@ -1,14 +1,13 @@
 # Executed NeuroEdge notebooks
 
-Open **[v0.7.0 — complete implemented pipeline](v0.7.0_pipeline.ipynb)** first.
+Open **[v0.8.0 — complete numerical pipeline](v0.8.0_pipeline.ipynb)** first.
 It contains visible outputs from synthetic input through filtering, STFT,
-calibration, convolution, pooling and squeeze/excitation. Every intermediate
+calibration, all three convolution/SE stages, pooling, final logits and alarm. Every intermediate
 shape, selected tensor, plot and verification status is shown.
 
 These notebooks demonstrate the current engineering implementation. Inputs are
 synthetic and weights are untrained. They do not establish seizure detection
-accuracy. Later versions will add the complete three-stage model, final logits,
-alarm smoothing, real EEG and trained-model evaluation.
+accuracy. Later versions will add real EEG and trained-model evaluation.
 
 | Version | Last implemented block shown |
 |---|---|
@@ -19,6 +18,7 @@ alarm smoothing, real EEG and trained-model evaluation.
 | [v0.5.0](v0.5.0_pipeline.ipynb) | Convolution/post-ops |
 | [v0.6.0](v0.6.0_pipeline.ipynb) | Pooling |
 | [v0.7.0](v0.7.0_pipeline.ipynb) | Squeeze/excitation |
+| [v0.8.0](v0.8.0_pipeline.ipynb) | Complete three-stage model, logits and alarm |
 
 ## Run
 

@@ -117,20 +117,24 @@ print('Q8 sigmoid inputs:',trace['logits_q8'])
 print('Final stage-1 output:',correct.shape)
 print('Bit-exact scale/max-pool reordering: PASS (3,072 output comparisons)')''')]
 
+STAGES.append(('Complete three-stage CNN, final logits and alarm', "from neuroedge.model import infer,parameter_count\nfrom neuroedge.classifier import Alarm\nassert parameter_count(model)==17814\nfull_trace=infer(features.tolist(),model,return_trace=True)\nnp.testing.assert_array_equal(full_trace['stages'][0]['output'],correct)\nprint('Architecture parameter count:',parameter_count(model))\nfor i,stage in enumerate(full_trace['stages']):\n    print(f'Stage {i+1} output:',np.shape(stage['output']))\nprint('Final 32-element embedding:',full_trace['embedding'])\nprint('Final logits (Q8):',full_trace['logits_q8'])\n# Every available decision follows the same frozen demo model/calibration.\nalarm=Alarm(k=3,n=5,threshold_q8=0)\nresults=[]; alarms=[]\nfor c in contexts:\n    prediction=infer(quantize_context(c,calibration),model)\n    results.append(prediction)\n    alarms.append(alarm.push(prediction['margin_q8'],c['end_sample']))\ntimes=np.array([c['end_sample']/fs for c in contexts])\nlogits=np.array([r['logits_q8'] for r in results])/256\nfig,axes=plt.subplots(3,1,figsize=(12,8))\naxes[0].plot(t,raw_uv[0]); axes[0].set(title='Synthetic stimulus — no clinical labels',ylabel='µV')\naxes[1].plot(times,logits[:,0],'o-',label='Class 0 logit'); axes[1].plot(times,logits[:,1],'o-',label='Class 1 logit')\naxes[1].legend(); axes[1].set(title='Untrained model outputs; NOT validated predictions',ylabel='Logit')\naxes[2].step(times,[a['active'] for a in alarms],where='post',label='3-of-5 alarm')\naxes[2].plot(times,[a['ready'] for a in alarms],'x--',label='History ready')\naxes[2].set(xlabel='Seconds',ylabel='Boolean',ylim=(-.1,1.1),title='Alarm state and warm-up'); axes[2].legend()\nplt.tight_layout(); plt.show()\nprint('End-to-end inference decisions:',len(results))\nprint('Model trained?',model['trained'])\nprint('Computation runs end to end. Detection quality must be measured after training on real EEG.')\n"))
+
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--execute',action='store_true')
     parser.add_argument('--versions',type=int,nargs='+',default=list(range(1,len(STAGES)+1)))
     args=parser.parse_args()
-    summary=[]
+    summary_path=ROOT/'reports/notebooks/execution.json'
+    summary=json.loads(summary_path.read_text()) if summary_path.exists() else []
+    summary=[row for row in summary if int(row['version'].split('.')[1]) not in args.versions]
     for version in args.versions:
         cells=[nbf.v4.new_markdown_cell(f'# NeuroEdge v0.{version}.0 — step-by-step executable pipeline\n\n'
                'This notebook includes executed outputs. Run all cells from top to bottom to reproduce them. '
                '**Input is synthetic EEG-like data; CNN/SE weights are seeded and untrained. '
                'This verifies engineering computations, not seizure detection accuracy.**\n\n'
                'Each version shows every implemented stage up through its named block. '
-               'Training, later classifier stages, real EEG evaluation and FPGA execution are separate milestones.'),
+               + ('Training, real EEG evaluation and FPGA execution are separate milestones.' if version>=8 else 'Training, later classifier stages, real EEG evaluation and FPGA execution are separate milestones.')),
                nbf.v4.new_code_cell('''from pathlib import Path
 import os, sys, json
 ROOT=Path.cwd().resolve()
@@ -145,6 +149,13 @@ plt.rcParams.update({'figure.dpi':110,'font.size':10})
 print('Python:',sys.version.split()[0])
 print('Demonstration: synthetic numerical validation; no trained detector yet')''')]
         for title,code in STAGES[:version]:
+            if version>=8:
+                code=code.replace('seconds = 7.375','seconds = 10.375')
+                code=code.replace('[1120,1376,1632,1888]','list(range(1120,filtered.shape[1]+1,256))')
+                code=code.replace('weights=rng.integers(-8,9,(16,18,3,3)).tolist()',
+                    "from scripts.model_fixture import demo_model\nmodel=demo_model()\nweights=model['stages'][0]['conv']['weights']")
+                code=code.replace('excitation(activation.tolist(),demo_params(16),return_trace=True)',
+                    "excitation(activation.tolist(),model['stages'][0]['se'],return_trace=True)")
             cells.extend([nbf.v4.new_markdown_cell('## '+title),nbf.v4.new_code_cell(code)])
         cells.extend([nbf.v4.new_markdown_cell('## Verification report and remaining work\n\n'
                      'The report below is the committed evidence for this version. V0 is still partial; '
@@ -154,7 +165,7 @@ print('Version:',report['version'],'Regression:',report['status'])
 print('Verification ladder:',report['ladder'])
 print(json.dumps(report.get('measurements',report.get('arithmetic_vectors',{{}})),indent=2))
 assert report['status']=='PASS'
-print('Next: complete the remaining CNN/classifier blocks, then train/evaluate on real EEG before RTL integration.')''')])
+print('Next acceptance gate: real EEG training/evaluation and subsequent RTL integration; no clinical claim from synthetic data.')''')])
         nb=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         path=ROOT/f'notebooks/v0.{version}.0_pipeline.ipynb'
         if args.execute:
