@@ -1,0 +1,16 @@
+name: FPGA C1 RTL and software bring-up
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  rtl-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: python3 -m scripts.verify_fpga_c1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fpga-c1-rtl-host-evidence
+          path: reports/fpga-c1/
