@@ -7,7 +7,7 @@ module tb_sce_axi;
     wire awready,wready,bvalid,arready,rvalid,irq;
     reg [31:0] wdata=0;reg [3:0] wstrb=0;
     wire [31:0] rdata;wire [1:0] bresp,rresp;
-    sce_axi_lite dut(clk,resetn,awaddr,awvalid,awready,wdata,wstrb,wvalid,wready,
+    sce_bd_wrapper dut(clk,resetn,awaddr,awvalid,awready,wdata,wstrb,wvalid,wready,
         bresp,bvalid,bready,araddr,arvalid,arready,rdata,rresp,rvalid,rready,irq);
     integer seed=695011,random_unused;
     integer f,logfile,rc,cases=0,taps,lanes,t,l,x,watchdog;

@@ -14,7 +14,7 @@ def main():
     reports=ROOT/'reports/fpga-c1';reports.mkdir(parents=True,exist_ok=True)
     commands=[([sys.executable,'-m','unittest','discover','-s','tests_fpga','-v'],'measurement_tests.log'),
        ([sys.executable,'-m','scripts.generate_axi_vectors'],'vectors.log'),
-       (['iverilog','-g2012','-s','tb_sce_axi','-o',str(build/'sim'),'hardware/rtl/sce_axi_lite.sv','hardware/tb/tb_sce_axi.sv'],'compile_rtl.log'),
+       (['iverilog','-g2012','-s','tb_sce_axi','-o',str(build/'sim'),'hardware/rtl/sce_axi_lite.sv','hardware/rtl/sce_bd_wrapper.v','hardware/tb/tb_sce_axi.sv'],'compile_rtl.log'),
        (['vvp',str(build/'sim')],'rtl.log'),
        (['cc','-std=c11','-Wall','-Wextra','-Werror','-O2','-Isoftware/fpga','software/fpga/test_driver.c','software/fpga/sce_driver.c','-o',str(build/'test_driver')],'compile_driver.log'),
        ([str(build/'test_driver')],'driver.log'),
@@ -38,8 +38,8 @@ def main():
     result={'status':'PASS' if passed else 'FAIL','environment':platform.platform(),'commands':checks,
             'rtl_commands':len(rows),'simulated_kernel_cycles_formula':'2*taps','cnn_compute_cycles_per_decision':414720,
             'nominal_clock_conversion_ms_at_100MHz':4.1472,'clock_conversion_is_board_measurement':False,
-            'physical_fpga_latency':'NOT MEASURED','vivado_synthesis':'NOT RUN: Linux host SSH refused',
-            'implementation_and_timing':'NOT RUN','vitis_cross_compile':'NOT RUN','board_programming':'NOT RUN',
+            'physical_fpga_latency':'NOT MEASURED','vivado_synthesis':'See reports/fpga-c1-vivado; not assessed by this portable test',
+            'implementation_and_timing':'See reports/fpga-c1-vivado; not assessed by this portable test','vitis_cross_compile':'See reports/fpga-c1-vivado; not assessed by this portable test','board_programming':'NOT RUN',
             'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}}
     (reports/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(result['status'])
     return int(not passed)

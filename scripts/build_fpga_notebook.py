@@ -12,7 +12,7 @@ def main():
     def code(s):cells.append(nbf.v4.new_code_cell(s))
     md('''# NeuroEdge C1: hardware/software partition and verification
 
-This notebook shows the implemented C1 bring-up partition, RTL simulation cycles and C validation evidence. **A physical FPGA has not been programmed or timed.** The Vivado Linux host refused SSH and no connected board has been confirmed. The board build recipe remains unexecuted.
+This notebook shows the implemented C1 bring-up partition, RTL simulation cycles and C validation evidence. **A physical FPGA has not been programmed or timed.** The Purdue Vivado/Vitis build evidence is shown below. Physical testing is reserved for the lab session.
 
 C1 uses INT16 convolution operands with INT48 sums. Filtering, spectral features and neural-network post-processing remain floating-point software. The final INT8, DMA and C2/C3 versions are subsequent steps.''')
     code('''from pathlib import Path
@@ -80,18 +80,24 @@ print('1,248 commands; 207,360 sample writes and 16,416 weight writes per decisi
 print('PIO overhead must be measured before judging acceleration or adding DMA.')''')
     md('''## 5. Board measurement procedure
 
-1. Restore access to Vivado and confirm the exact board. Build the vendor-based Urbana project and pass synthesis, DRC, setup/hold timing and DDR memory tests.
+1. Confirm the exact Urbana board and check the implementation report and artifact hashes. Run the supplied DDR memory-test ELF before loading EEG.
 2. Build the standalone Vitis application, placing runtime workspace in DDR. Preload the same held-out INT16 EEG at `0x81000000`.
 3. Run C0 and C1; every logit and alarm must match bit-for-bit. The mock-based host comparison above is not a substitute for this board check.
 4. Discard 50 warm-up decisions, capture the next 200. Record total, transfer, MAC, readback and residual software/control cycles. UART output is excluded; input is already in DDR.
 5. Analyze actual UART CSV with `python -m scripts.analyze_fpga_latency capture.csv`. It rejects incomplete runs, mismatches and simulated rows; reports median/p95 and measured speedup.
 6. Run the longer paced replay for drop/hang testing, then optimize DMA/residency. Preserve C0 equality. C2 moves STFT to the SCE; C3 considers power/log and post-ops only after measurement.
 
-Full instructions and ABI: `software/fpga/README.md`. Executable portable verification: `python -m scripts.verify_fpga_c1`. Generated board files are **not yet Vivado/Vitis-verified**.''')
+Full instructions and ABI: `software/fpga/README.md`. Executable portable verification: `python -m scripts.verify_fpga_c1`. Build and lab instructions: `docs/fpga-lab-handoff.md`. Tool verification and physical execution are separate gates.''')
     code('''for key in ['vivado_synthesis','implementation_and_timing','vitis_cross_compile','board_programming','physical_fpga_latency']:
     print(key,':',rtl[key])
 assert rtl['status']=='PASS'
 print('Local verification complete; physical-board gates remain open.')''')
+    md('## 6. Vendor-tool implementation and lab handoff')
+    code("""tool=json.loads((ROOT/'reports/fpga-c1-vivado/verification.json').read_text())
+print(json.dumps(tool,indent=2))
+print('Artifact hashes: build/fpga-c1/lab-bundle/manifest.json')
+print('Lab runbook: docs/fpga-lab-handoff.md')
+print('Physical latency is not available until the lab capture passes the analyzer.')""")
     notebook=nbf.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'}})
     NotebookClient(notebook,timeout=120,kernel_name='python3',resources={'metadata':{'path':str(ROOT)}}).execute()
     path=ROOT/'notebooks/FPGA_C1_Partition_and_Verification.ipynb';nbf.write(notebook,path)

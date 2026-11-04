@@ -1,0 +1,373 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source hardware/vivado/resume_c1.tcl
+# set root [file normalize [file join [file dirname [info script]] ../..]]
+# set work [file join $root build fpga-c1 vivado]
+# open_project [file join $work neuroedge.xpr]
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/package/eda/xilinx/Vivado/2023.2/data/ip'.
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1659.867 ; gain = 113.695 ; free physical = 142872 ; free virtual = 267193
+# open_run impl_1
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.45 . Memory (MB): peak = 2062.051 ; gain = 0.000 ; free physical = 142365 ; free virtual = 266742
+INFO: [Netlist 29-17] Analyzing 1288 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2228.395 ; gain = 0.000 ; free physical = 142203 ; free virtual = 266580
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2777.410 ; gain = 0.000 ; free physical = 141974 ; free virtual = 266349
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2777.410 ; gain = 0.000 ; free physical = 141974 ; free virtual = 266349
+Read PlaceDB: Time (s): cpu = 00:00:00.79 ; elapsed = 00:00:00.8 . Memory (MB): peak = 2786.410 ; gain = 9.000 ; free physical = 141962 ; free virtual = 266338
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2786.410 ; gain = 0.000 ; free physical = 141963 ; free virtual = 266339
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.38 ; elapsed = 00:00:00.39 . Memory (MB): peak = 2794.410 ; gain = 8.000 ; free physical = 141942 ; free virtual = 266324
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2794.410 ; gain = 17.000 ; free physical = 141941 ; free virtual = 266323
+Restored from archive | CPU: 1.250000 secs | Memory: 37.352722 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2794.410 ; gain = 17.000 ; free physical = 141941 ; free virtual = 266323
+Generating merged BMM file for the design top 'bd_wrapper'...
+INFO: [Memdata 28-144] Successfully populated the BRAM INIT strings from the following elf files: /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.gen/sources_1/bd/bd/ip/bd_microblaze_0_0/data/mb_bootloop_le.elf 
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3090.555 ; gain = 0.000 ; free physical = 141964 ; free virtual = 266351
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 455 instances were transformed.
+  IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
+  IOBUF_INTERMDISABLE => IOBUF_INTERMDISABLE (IBUF_INTERMDISABLE, OBUFT): 16 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 79 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 6 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 323 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 12 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 11 instances
+  SRLC16E => SRL16E: 4 instances
+  SRLC32E => SRL16E: 1 instance 
+
+open_run: Time (s): cpu = 00:00:20 ; elapsed = 00:00:19 . Memory (MB): peak = 3090.555 ; gain = 1430.688 ; free physical = 141964 ; free virtual = 266352
+# source [file join $root hardware vivado finish_c1.tcl]
+## set worst [get_timing_paths -delay_type max -max_paths 1]
+## if {[llength $worst] && [get_property SLACK [lindex $worst 0]] < 0} {
+##     phys_opt_design -directive AggressiveExplore
+##     route_design -directive Explore
+## }
+Command: phys_opt_design -directive AggressiveExplore
+Attempting to get a license for feature 'Implementation' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7s50'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode 
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: AggressiveExplore
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 5.25s |  WALL: 2.28s
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3090.555 ; gain = 0.000 ; free physical = 142125 ; free virtual = 266506
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.110 | TNS=-0.189 | WHS=0.023 | THS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1a1bb0a7a
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:03 . Memory (MB): peak = 3090.555 ; gain = 0.000 ; free physical = 142125 ; free virtual = 266507
+
+Phase 2 Critical Path Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.110 | TNS=-0.189 | WHS=0.023 | THS=0.000 |
+INFO: [Physopt 32-663] Processed net bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[26]_0[3].  Re-placed instance bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[3]
+INFO: [Physopt 32-952] Improved path group WNS = -0.043. Path group: clk_pll_i_1. Processed net: bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[26]_0[3].
+INFO: [Physopt 32-663] Processed net bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_b_channel_0/bid_fifo_0/cnt_read_reg[0].  Re-placed instance bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_b_channel_0/bid_fifo_0/cnt_read_reg[0]
+INFO: [Physopt 32-952] Improved path group WNS = -0.018. Path group: clk_pll_i_1. Processed net: bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_b_channel_0/bid_fifo_0/cnt_read_reg[0].
+INFO: [Physopt 32-663] Processed net bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[26]_0[4].  Re-placed instance bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[4]
+INFO: [Physopt 32-735] Processed net bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_memc_ui_top_axi/u_axi_mc/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr_reg[26]_0[4]. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.017 | TNS=-0.017 | WHS=0.023 | THS=0.000 |
+INFO: [Physopt 32-663] Processed net bd_i/microblaze_0/U0/MicroBlaze_Core_I/Performance.Core/Data_Flow_I/FPU_I/Use_FPU.Using_FPU_Extended.fpu_sqrt_I1/subtract_reg_n_0.  Re-placed instance bd_i/microblaze_0/U0/MicroBlaze_Core_I/Performance.Core/Data_Flow_I/FPU_I/Use_FPU.Using_FPU_Extended.fpu_sqrt_I1/subtract_reg
+INFO: [Physopt 32-735] Processed net bd_i/microblaze_0/U0/MicroBlaze_Core_I/Performance.Core/Data_Flow_I/FPU_I/Use_FPU.Using_FPU_Extended.fpu_sqrt_I1/subtract_reg_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.013 | TNS=0.000 | WHS=0.023 | THS=0.000 |
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.013 | TNS=0.000 | WHS=0.023 | THS=0.000 |
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3215.441 ; gain = 0.000 ; free physical = 142337 ; free virtual = 266969
+Phase 2 Critical Path Optimization | Checksum: 1a1bb0a7a
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3215.441 ; gain = 124.887 ; free physical = 142337 ; free virtual = 266969
+
+Phase 3 Hold Fix Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.013 | TNS=0.000 | WHS=0.023 | THS=0.000 |
+INFO: [Physopt 32-66] No high hold slack nets found for hold slack optimization.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.013 | TNS=0.000 | WHS=0.023 | THS=0.000 |
+Phase 3 Hold Fix Optimization | Checksum: 1a1bb0a7a
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:28 . Memory (MB): peak = 3215.441 ; gain = 124.887 ; free physical = 142246 ; free virtual = 266971
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3215.441 ; gain = 0.000 ; free physical = 142245 ; free virtual = 266971
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.013 | TNS=0.000 | WHS=0.023 | THS=0.000 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Critical Path  |          0.124  |          0.189  |            0  |              0  |                     4  |           0  |           1  |  00:00:24  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Summary of Hold Fix Optimizations
+=================================
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization               |  WHS Gain (ns)  |  THS Gain (ns)  |  Added LUTs  |  Added FFs  |  Optimized Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT1 and ZHOLD Insertion   |          0.000  |          0.000  |           0  |          0  |               0  |           0  |           0  |  00:00:00  |
+|  Total                      |          0.000  |          0.000  |           0  |          0  |               0  |           0  |           0  |  00:00:00  |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3215.441 ; gain = 0.000 ; free physical = 142239 ; free virtual = 266970
+Ending Physical Synthesis Task | Checksum: e2aa8d8f
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:28 . Memory (MB): peak = 3215.441 ; gain = 124.887 ; free physical = 142159 ; free virtual = 266982
+INFO: [Common 17-83] Releasing license: Implementation
+23 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:01:11 ; elapsed = 00:00:31 . Memory (MB): peak = 3215.441 ; gain = 124.887 ; free physical = 142146 ; free virtual = 266983
+Command: route_design -directive Explore
+Attempting to get a license for feature 'Implementation' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7s50'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-270] Using Router directive 'Explore'.
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 1cc84021 ConstDB: 0 ShapeSum: b60c631b RouteDB: cc5eb38
+Post Restoration Checksum: NetGraph: d1310525 | NumContArr: 5af2ad48 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 2b175a7a7
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:13 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142132 ; free virtual = 267055
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 2b175a7a7
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:13 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142138 ; free virtual = 267061
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 2b175a7a7
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:13 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142138 ; free virtual = 267061
+
+Phase 2.3 Timing Verification
+
+Phase 2.3.1 Update Timing
+Phase 2.3.1 Update Timing | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142172 ; free virtual = 267094
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.013  | TNS=0.000  | WHS=0.023  | THS=0.000  |
+
+Phase 2.3 Timing Verification | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142172 ; free virtual = 267095
+INFO: [Route 35-61] The design met the timing requirement.
+
+Phase 2.4 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 11.6496 %
+  Global Horizontal Routing Utilization  = 13.5366 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2.4 Route finalize | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142176 ; free virtual = 267099
+
+Phase 2.5 Verifying routed nets
+
+ Verification completed successfully
+Phase 2.5 Verifying routed nets | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142176 ; free virtual = 267099
+
+Phase 2.6 Depositing Routes
+Phase 2.6 Depositing Routes | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:18 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142199 ; free virtual = 267117
+Phase 2 Router Initialization | Checksum: 252b4a024
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:18 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142199 ; free virtual = 267117
+
+Phase 3 Timing Verification
+
+Phase 3.1 Update Timing
+Phase 3.1 Update Timing | Checksum: 216d580b1
+
+Time (s): cpu = 00:00:40 ; elapsed = 00:00:19 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142213 ; free virtual = 267125
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.013  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 3 Timing Verification | Checksum: 216d580b1
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:19 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142210 ; free virtual = 267122
+
+Phase 4 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 11.6496 %
+  Global Horizontal Routing Utilization  = 13.5366 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 4 Route finalize | Checksum: 216d580b1
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:19 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142210 ; free virtual = 267122
+
+Phase 5 Verifying routed nets
+
+ Verification completed successfully
+Phase 5 Verifying routed nets | Checksum: 216d580b1
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:19 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142212 ; free virtual = 267122
+
+Phase 6 Depositing Routes
+Phase 6 Depositing Routes | Checksum: 216d580b1
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:20 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142242 ; free virtual = 267153
+
+Phase 7 Post Router Timing
+INFO: [Route 35-20] Post Routing Timing Summary | WNS=0.013  | TNS=0.000  | WHS=0.023  | THS=0.000  |
+
+Phase 7 Post Router Timing | Checksum: 1ef00719e
+
+Time (s): cpu = 00:00:53 ; elapsed = 00:00:23 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142260 ; free virtual = 267164
+INFO: [Route 35-61] The design met the timing requirement.
+INFO: [Route 35-16] Router Completed Successfully
+
+Phase 8 Post-Route Event Processing
+Phase 8 Post-Route Event Processing | Checksum: df9a8e74
+
+Time (s): cpu = 00:00:53 ; elapsed = 00:00:23 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142269 ; free virtual = 267178
+Ending Routing Task | Checksum: df9a8e74
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:24 . Memory (MB): peak = 3285.410 ; gain = 0.000 ; free physical = 142272 ; free virtual = 267182
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+36 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:57 ; elapsed = 00:00:25 . Memory (MB): peak = 3285.410 ; gain = 69.969 ; free physical = 142278 ; free virtual = 267187
+## report_timing_summary -file [file join $work timing.rpt]
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+## report_utilization -file [file join $work utilization.rpt]
+## report_drc -file [file join $work drc.rpt]
+Command: report_drc -file /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/drc.rpt.
+report_drc completed successfully
+## set paths [get_timing_paths -delay_type max -max_paths 1]
+## if {[llength $paths]==0 || [get_property SLACK [lindex $paths 0]]<0} {error "Timing closure failed; no bitstream exported"}
+## set hold_paths [get_timing_paths -delay_type min -max_paths 1]
+## if {[llength $hold_paths]==0 || [get_property SLACK [lindex $hold_paths 0]]<0} {error "Hold timing failed; no bitstream exported"}
+## write_checkpoint -force [file join $work neuroedge_final.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.07 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142253 ; free virtual = 267172
+Wrote PlaceDB: Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142232 ; free virtual = 267185
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142233 ; free virtual = 267186
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.27 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142231 ; free virtual = 267187
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142229 ; free virtual = 267187
+Wrote Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142227 ; free virtual = 267185
+Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 3341.438 ; gain = 0.000 ; free physical = 142229 ; free virtual = 267188
+INFO: [Common 17-1381] The checkpoint '/home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge_final.dcp' has been generated.
+## write_bitstream -force [file join $work neuroedge.bit]
+Command: write_bitstream -force /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7s50'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[0] input bd_i/sce_0/inst/core/accum_reg[0]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[0] input bd_i/sce_0/inst/core/accum_reg[0]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[10] input bd_i/sce_0/inst/core/accum_reg[10]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[10] input bd_i/sce_0/inst/core/accum_reg[10]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[11] input bd_i/sce_0/inst/core/accum_reg[11]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[11] input bd_i/sce_0/inst/core/accum_reg[11]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[12] input bd_i/sce_0/inst/core/accum_reg[12]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[12] input bd_i/sce_0/inst/core/accum_reg[12]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[13] input bd_i/sce_0/inst/core/accum_reg[13]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[13] input bd_i/sce_0/inst/core/accum_reg[13]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[14] input bd_i/sce_0/inst/core/accum_reg[14]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[14] input bd_i/sce_0/inst/core/accum_reg[14]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[15] input bd_i/sce_0/inst/core/accum_reg[15]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[15] input bd_i/sce_0/inst/core/accum_reg[15]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[1] input bd_i/sce_0/inst/core/accum_reg[1]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[1] input bd_i/sce_0/inst/core/accum_reg[1]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[2] input bd_i/sce_0/inst/core/accum_reg[2]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[2] input bd_i/sce_0/inst/core/accum_reg[2]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[3] input bd_i/sce_0/inst/core/accum_reg[3]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[3] input bd_i/sce_0/inst/core/accum_reg[3]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[4] input bd_i/sce_0/inst/core/accum_reg[4]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[4] input bd_i/sce_0/inst/core/accum_reg[4]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[5] input bd_i/sce_0/inst/core/accum_reg[5]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[5] input bd_i/sce_0/inst/core/accum_reg[5]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[6] input bd_i/sce_0/inst/core/accum_reg[6]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[6] input bd_i/sce_0/inst/core/accum_reg[6]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[7] input bd_i/sce_0/inst/core/accum_reg[7]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[7] input bd_i/sce_0/inst/core/accum_reg[7]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[8] input bd_i/sce_0/inst/core/accum_reg[8]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[8] input bd_i/sce_0/inst/core/accum_reg[8]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[9] input bd_i/sce_0/inst/core/accum_reg[9]/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPIP-1] Input pipelining: DSP bd_i/sce_0/inst/core/accum_reg[9] input bd_i/sce_0/inst/core/accum_reg[9]/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC REQP-1709] Clock output buffering: PLLE2_ADV connectivity violation. The signal bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_ddr3_infrastructure/pll_clk3_out on the bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_ddr3_infrastructure/plle2_i/CLKOUT3 pin of bd_i/mig_7series_0/u_bd_mig_7series_0_0_mig/u_ddr3_infrastructure/plle2_i does not drive the same kind of BUFFER load as the other CLKOUT pins. Routing from the different buffer types will not be phase aligned.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 33 Warnings
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+8 Infos, 33 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:24 ; elapsed = 00:00:21 . Memory (MB): peak = 3531.715 ; gain = 190.277 ; free physical = 141452 ; free virtual = 266582
+## write_hw_platform -fixed -include_bit -force -file [file join $work neuroedge.xsa]
+INFO: [Project 1-1918] Creating Hardware Platform: /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.xsa ...
+INFO: [Hsi 55-2053] elapsed time for repository (/package/eda/xilinx/Vivado/2023.2/data/embeddedsw) loading 0 seconds
+ERROR: [Common 17-69] Command failed: Unable to get BIT file from implementation run. Please ensure implementation has been run all the way through Bitstream generation. Aborting write_hw_platform..
+
+    while executing
+"source [file join $root hardware vivado finish_c1.tcl]"
+    (file "hardware/vivado/resume_c1.tcl" line 6)
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 10:14:58 2026...

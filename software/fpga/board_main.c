@@ -50,6 +50,9 @@ int main(void){
                         (unsigned long long)total,(unsigned long long)transfer,(unsigned long long)compute,
                         (unsigned long long)readback,(unsigned long long)(total-accounted),NE_CLOCK_HZ,match);
                 }
+                // Human-readable detector output; UART remains outside timing.
+                printf("EEG,C%d,%d,score_ppm=%lu,alarm=%d\n",mode,decision,
+                       (unsigned long)(score*1000000.0f+0.5f),alarm);
                 decision++;transfer=compute=readback=0;begin=sce_ticks(&dev);
             }
         }

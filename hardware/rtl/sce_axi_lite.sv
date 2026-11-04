@@ -50,14 +50,36 @@ module sce_axi_lite #(
     reg done,error;
     reg [31:0] error_code,compute_cycles;
     reg [63:0] elapsed_cycles;
-    (* ram_style="block" *) reg signed [15:0] samples [0:MAX_TAPS-1];
-    (* ram_style="block" *) reg signed [15:0] weights [0:LANES-1][0:MAX_TAPS-1];
     reg signed [15:0] x_q;
     reg signed [15:0] w_q [0:LANES-1];
     reg signed [47:0] accum [0:LANES-1];
     wire signed [31:0] product [0:LANES-1];
+    // Independent simple dual-port banks: synchronous read, byte write enables,
+    // and no reset on RAM/read registers. LOAD always precedes consumption.
+    wire memory_write=aresetn && aw_full && w_full && !s_axi_bvalid &&
+                      (state==IDLE) && (aw_addr[1:0]==0);
+    wire sample_write=memory_write && aw_addr>=16'h1000 &&
+                      aw_addr<16'h1000+4*MAX_TAPS;
+    (* ram_style="block" *) reg [15:0] samples [0:MAX_TAPS-1];
+    always @(posedge aclk) begin
+        if(sample_write) begin
+            if(w_strb[0]) samples[aw_addr[10:2]][7:0]<=w_data[7:0];
+            if(w_strb[1]) samples[aw_addr[10:2]][15:8]<=w_data[15:8];
+        end
+        if(aresetn && state==LOAD) x_q<=samples[tap_index];
+    end
     genvar g;
     generate for(g=0;g<LANES;g=g+1) begin: products
+        (* ram_style="block" *) reg [15:0] weights [0:MAX_TAPS-1];
+        wire weight_write=memory_write && aw_addr>=16'h2000+g*16'h800 &&
+                          aw_addr<16'h2000+g*16'h800+4*MAX_TAPS;
+        always @(posedge aclk) begin
+            if(weight_write) begin
+                if(w_strb[0]) weights[aw_addr[10:2]][7:0]<=w_data[7:0];
+                if(w_strb[1]) weights[aw_addr[10:2]][15:8]<=w_data[15:8];
+            end
+            if(aresetn && state==LOAD) w_q[g]<=weights[tap_index];
+        end
         assign product[g]=$signed(x_q)*$signed(w_q[g]);
     end endgenerate
     wire busy=(state!=IDLE);
@@ -71,16 +93,14 @@ module sce_axi_lite #(
             state<=IDLE;aw_full<=0;w_full<=0;s_axi_bvalid<=0;s_axi_bresp<=0;
             s_axi_rvalid<=0;s_axi_rdata<=0;s_axi_rresp<=0;
             taps<=0;active_lanes<=0;tap_index<=0;done<=0;error<=0;
-            error_code<=0;compute_cycles<=0;elapsed_cycles<=0;x_q<=0;
-            for(lane=0;lane<LANES;lane=lane+1) begin accum[lane]<=0;w_q[lane]<=0;end
+            error_code<=0;compute_cycles<=0;elapsed_cycles<=0;
+            for(lane=0;lane<LANES;lane=lane+1) begin accum[lane]<=0;end
             // RAM deliberately not reset; software must load every used location.
         end else begin
             elapsed_cycles<=elapsed_cycles+1;
             if(busy) compute_cycles<=compute_cycles+1;
             case(state)
                 LOAD: begin
-                    x_q<=samples[tap_index];
-                    for(lane=0;lane<LANES;lane=lane+1) w_q[lane]<=weights[lane][tap_index];
                     state<=MAC;
                 end
                 MAC: begin
@@ -118,15 +138,11 @@ module sce_axi_lite #(
                     else active_lanes<=w_data;
                 end else if(aw_addr>=16'h1000 && aw_addr<16'h1000+4*MAX_TAPS) begin
                     index=(aw_addr-16'h1000)>>2;
-                    if(w_strb[0]) samples[index][7:0]<=w_data[7:0];
-                    if(w_strb[1]) samples[index][15:8]<=w_data[15:8];
+                    // RAM writes are implemented in the independent bank process.
                 end else if(aw_addr>=16'h2000 && aw_addr<16'h2000+LANES*16'h800) begin
                     bank=(aw_addr-16'h2000)>>11;index=((aw_addr-16'h2000)&16'h7ff)>>2;
                     if(index>=MAX_TAPS) s_axi_bresp<=2;
-                    else begin
-                        if(w_strb[0]) weights[bank][index][7:0]<=w_data[7:0];
-                        if(w_strb[1]) weights[bank][index][15:8]<=w_data[15:8];
-                    end
+                    // Valid writes are handled by the selected bank process.
                 end else s_axi_bresp<=2;
             end
             if(s_axi_rvalid && s_axi_rready) s_axi_rvalid<=0;
