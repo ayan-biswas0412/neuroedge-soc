@@ -94,7 +94,19 @@ assert rtl['status']=='PASS'
 print('Local verification complete; physical-board gates remain open.')''')
     md('## 6. Vendor-tool implementation and lab handoff')
     code("""tool=json.loads((ROOT/'reports/fpga-c1-vivado/verification.json').read_text())
-print(json.dumps(tool,indent=2))
+print(tool['status'], '—', tool['tool_version'], '—', tool['target'])
+print('Timing:',tool['timing'])
+print('Board:',tool['board_testing'],'; latency:',tool['physical_latency'])
+resources=tool['soc_post_route']
+labels=['LUTs','Registers','BRAM tiles','DSPs']
+used=[resources[k] for k in ['lut','register','bram36_equivalent','dsp']]
+available=[32600,65200,75,120]
+fig,ax=plt.subplots(figsize=(10,3.5))
+percent=100*np.array(used)/available
+ax.barh(labels,percent,color='#267c87');ax.set(xlim=(0,100),xlabel='Device capacity used (%)',title='Actual post-route SoC resources — XC7S50')
+for i,(u,a,p) in enumerate(zip(used,available,percent)):ax.text(p+1,i,f'{u:g} / {a:g} ({p:.1f}%)',va='center')
+plt.tight_layout();plt.show()
+for name,result in tool['firmware'].items():print(name,result['status'],'load segments:',result['load_segments'])
 print('Artifact hashes: build/fpga-c1/lab-bundle/manifest.json')
 print('Lab runbook: docs/fpga-lab-handoff.md')
 print('Physical latency is not available until the lab capture passes the analyzer.')""")

@@ -121,7 +121,7 @@
     "hardware/vivado/resume_c1.tcl": "26ab99c43ffa4cb482c5b6d7a74798687584b35b73fc26f91ffe79776f4f7a9c",
     "hardware/vivado/urbana_minimal.xdc": "7a44fc502f5572bb79ba40d6c7c032e6f4493ecc23fc755a0c7fa00be1f42bf8",
     "scripts/analyze_fpga_latency.py": "8394dc0eade3be8a053bd192d46df8a2dd79bd6dc360c2730e7c48fdc5d5f8d7",
-    "scripts/build_fpga_notebook.py": "5c0e24c4d6978afb01aa865b7b3d4578c4669d55bee2b8b2871353e5e696f7ec",
+    "scripts/build_fpga_notebook.py": "dda123b79e901e66b995404f8d144c239d2a27bc5dd06dcf94ffe2152bd756be",
     "scripts/export_fpga_model.py": "26c361604c618da6d35447b52612de84d119936c188c36ba2bde497d6d7c75d9",
     "scripts/fetch_urbana_reference.py": "d215ceb5bf264396c93238d99e27a692c5f6a592b2abf316dc38710518b911c3",
     "scripts/generate_axi_vectors.py": "67741a2d5018e9a673482b87f85e904356911d7644a86c55c80f2fe53e2a239c",
