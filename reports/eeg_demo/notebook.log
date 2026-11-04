@@ -1,0 +1,8 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+{
+  "executed": true,
+  "cells": 27,
+  "code_cells": 13,
+  "figures": 19,
+  "sha256": "cc4f9eac81984cda8d0fc9ff3a854442855b639deee2a99eea8572d6666ab1aa"
+}

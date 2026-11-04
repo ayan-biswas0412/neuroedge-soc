@@ -1,0 +1,79 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "regression.log"
+    },
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests_eeg",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "tests.log"
+    },
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.build_eeg_notebook",
+        "--execute"
+      ],
+      "exit_code": 0,
+      "log": "notebook.log"
+    }
+  ],
+  "gates": {
+    "V1": "NOT RUN",
+    "V2": "NOT RUN",
+    "V3": "NOT RUN",
+    "V4": "NOT RUN",
+    "floating_research_demo": "PASS",
+    "full_INT8_V0": "NOT RUN"
+  },
+  "master_base": "999cccd",
+  "platform": "macOS-14.4-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "sha256": {
+    "artifacts/eeg_demo/ATTRIBUTION.md": "151e3b105d0573223b9b1034d843de2f3eae4742e64df05c5824c61ad5e14fc6",
+    "artifacts/eeg_demo/calibration.json": "9cdb9f5c46ccac918d6ab88ffa966158adadb6391c584cee669bba25bea9bee0",
+    "artifacts/eeg_demo/results.json": "61b34858f27e482161d5869d0223ddf730fef5801c5dec46656f7650416404e9",
+    "artifacts/eeg_demo/signal_trace.npz": "8effe0675a6e06cce2a9a11aff62c1794c97061e933e1aa56f57fb9837f4f940",
+    "artifacts/eeg_demo/test_predictions.npz": "4f3a7a7ce2af0a90e1ca7dc3886829325d06693eb9ff6491711651805a71b7bd",
+    "artifacts/eeg_demo/weights.pt": "8a2159489ff1cd2476e9d3e2daba7ef561dd0f90171b14712a036ab1f4015703",
+    "configs/dft-q15.json": "0d1162bbfc444aecf235cad974b501e689ea36214c1d0efcee5763bb6f440d95",
+    "configs/filter-v0.2.0.json": "efade99aa7df020211b3c181728f7f9e7b7dd380368b580b0b9460d51d9f078b",
+    "neuroedge/__init__.py": "2c1f413338e8b4f38250cbfa2d15ab71b0af57f98a0afea57af391b457de63b7",
+    "neuroedge/convolution.py": "53028ed614a830815b30d28f33fa42cdc96f87aaa0c520782a8ed3b06c0ab2f3",
+    "neuroedge/eeg_demo.py": "ea6ec8197d03c0c4a5d7f16744645bd1a1484636e799b7f445d5e38b569bf12a",
+    "neuroedge/eeg_network.py": "c8ff9c66252d0640c6962cb8b1e67d3ea2c762494cedbd8929100b6b17329e33",
+    "neuroedge/features.py": "26917ebc71364178aa0fc7a2800426baba9bdcc7fb205e3e97fc2b748d24459d",
+    "neuroedge/filtering.py": "308488bb6ecf150a2ac02878c270f92b70500b1de66b8cfa32ff798810565a30",
+    "neuroedge/fixedpoint.py": "65fc07dc932ec5bb77f77681be3f29d3ff43f511dc910a7c222eddee5ce9ef8f",
+    "neuroedge/pooling.py": "a850136133da8ea46806e6441c94683bd0cc4875591ec5e0ca9be8f9b97b530d",
+    "neuroedge/reference.py": "6f54ef04bb8453be4fa1b294b026b42e8c1f02efa5d03d1fd004705d7c368757",
+    "neuroedge/spectral.py": "a7914c264aedb980635b71e467be218775f88bd973fcc698019b8e826f973d7e",
+    "neuroedge/tensors.py": "060cf2f970a06fc387a655e43a7dff937dd1d922e369f29ef83fb82bfe298c7f",
+    "requirements-eeg-demo.txt": "331d9df2925791923880392d0447206a12d4273ba931f88ee3fdcc6d91639c68",
+    "scripts/build_eeg_notebook.py": "cbc8dad29eedeb8897f0a0e1487e3b9821a6017217aa52e92fc037d63447d531",
+    "scripts/download_eeg_demo.py": "d4567939447b6f3c59801b21a099b4f88a76055cfad9531294667fdf38fd1cd4",
+    "scripts/train_eeg_demo.py": "6db5e1431a840d8a2df0969e17af9679a2f62547aa03e146c0cbdb4f4f839b88",
+    "scripts/verify_eeg_demo.py": "27d9caf1f14d624c70cb195cdfe7794bf649c831bb530eab83ed7556881decf1",
+    "tests_eeg/test_pipeline.py": "262e0d1ad6120de86051375f08d013573485d9b681971a3900279e61ab605f60"
+  },
+  "status": "PASS"
+}

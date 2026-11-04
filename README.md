@@ -4,6 +4,17 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
+## Real EEG: complete signal-chain notebook
+
+Open [the executed end-to-end notebook](notebooks/NeuroEdge_Real_EEG_End_to_End.ipynb)
+for real CHB-MIT EEG, every filtering/spectral/CNN/SE intermediate, trained logits,
+thresholds and alarm output. [Run instructions](notebooks/README.md) and
+[verification report](reports/eeg_demo/report.md).
+
+This master-based research example detects the held-out event, but also produces
+66 false-alarm onsets. It uses a floating-point CNN with quantized/dequantized
+inputs; full INT8 and FPGA validation remain separate work.
+
 ## Versioned Python-first development
 
 Each block gets its own implementation, verification report, and PR. Complete

@@ -1,0 +1,83 @@
+Prepared chb01_03 (18, 921600)
+Prepared chb01_04 (18, 921600)
+Prepared chb01_15 (18, 921600)
+{'epoch': 1, 'training_loss': 0.37545055433292873, 'validation_average_precision': 0.14614454092443815}
+{'epoch': 2, 'training_loss': 0.09605142191867344, 'validation_average_precision': 0.1866685179618115}
+{'epoch': 3, 'training_loss': 0.09037163025641348, 'validation_average_precision': 0.23733565520844402}
+{'epoch': 4, 'training_loss': 0.06331182865687879, 'validation_average_precision': 0.30837283820649836}
+{'epoch': 5, 'training_loss': 0.05330005508949398, 'validation_average_precision': 0.3083612105710377}
+{'epoch': 6, 'training_loss': 0.07126794113355572, 'validation_average_precision': 0.30814457164436465}
+{'epoch': 7, 'training_loss': 0.04533913388149813, 'validation_average_precision': 0.3076908468223508}
+{'epoch': 8, 'training_loss': 0.05927023850927071, 'validation_average_precision': 0.3664262435360646}
+{'epoch': 9, 'training_loss': 0.04123387924846611, 'validation_average_precision': 0.3908767161355784}
+{'epoch': 10, 'training_loss': 0.025871157913343268, 'validation_average_precision': 0.37694573988151575}
+{'epoch': 11, 'training_loss': 0.041054430050280644, 'validation_average_precision': 0.3801983155517859}
+{'epoch': 12, 'training_loss': 0.021659519774402725, 'validation_average_precision': 0.3853364359505228}
+{'epoch': 13, 'training_loss': 0.025393735696525255, 'validation_average_precision': 0.45945436701139686}
+{'epoch': 14, 'training_loss': 0.04321572914795979, 'validation_average_precision': 0.4005890054621352}
+{'epoch': 15, 'training_loss': 0.04701827853841678, 'validation_average_precision': 0.4545244249556044}
+{'epoch': 16, 'training_loss': 0.013967581257475103, 'validation_average_precision': 0.5504104499587499}
+{'epoch': 17, 'training_loss': 0.02012317739604441, 'validation_average_precision': 0.4557876252854187}
+{'epoch': 18, 'training_loss': 0.012446857190298033, 'validation_average_precision': 0.4459977984663742}
+{'epoch': 19, 'training_loss': 0.015678000772595624, 'validation_average_precision': 0.44046357195206304}
+{'epoch': 20, 'training_loss': 0.016102041121030197, 'validation_average_precision': 0.5393992821163145}
+{'epoch': 21, 'training_loss': 0.009819464024531044, 'validation_average_precision': 0.7694308200261446}
+{'epoch': 22, 'training_loss': 0.005779008191098001, 'validation_average_precision': 0.546657792453228}
+{'epoch': 23, 'training_loss': 0.00301066870122213, 'validation_average_precision': 0.6879952454456646}
+{'epoch': 24, 'training_loss': 0.02769366781512872, 'validation_average_precision': 0.5387597835306808}
+{'epoch': 25, 'training_loss': 0.005951362961241102, 'validation_average_precision': 0.7173895488376221}
+{'epoch': 26, 'training_loss': 0.002885665550934391, 'validation_average_precision': 0.6386709863709602}
+{'epoch': 27, 'training_loss': 0.0009884586954171937, 'validation_average_precision': 0.6631349981571406}
+{'epoch': 28, 'training_loss': 0.0015068619930218574, 'validation_average_precision': 0.6286074004147639}
+{'epoch': 29, 'training_loss': 0.028250419053293285, 'validation_average_precision': 0.3971653337843075}
+{'epoch': 30, 'training_loss': 0.008838567578095535, 'validation_average_precision': 0.5418748435418863}
+{
+  "validation": {
+    "auroc": 0.9968309859154929,
+    "average_precision": 0.7694308200261446,
+    "window_f1_unsmoothed": 0.6868686868686869,
+    "confusion_unsmoothed": [
+      [
+        3525,
+        25
+      ],
+      [
+        6,
+        34
+      ]
+    ],
+    "event_sensitivity": 1.0,
+    "event_delays_seconds": [
+      3.375
+    ],
+    "false_alarm_onsets": 2,
+    "false_alarms_per_nonictal_hour": 2.030456852791878,
+    "threshold": 0.01,
+    "decisions": 3590,
+    "positive_labels": 40
+  },
+  "test": {
+    "auroc": 0.9803142915917609,
+    "average_precision": 0.8188625584079599,
+    "window_f1_unsmoothed": 0.2832618025751073,
+    "confusion_unsmoothed": [
+      [
+        1715,
+        499
+      ],
+      [
+        2,
+        99
+      ]
+    ],
+    "event_sensitivity": 1.0,
+    "event_delays_seconds": [
+      3.375
+    ],
+    "false_alarm_onsets": 66,
+    "false_alarms_per_nonictal_hour": 107.51131221719456,
+    "threshold": 0.01,
+    "decisions": 2315,
+    "positive_labels": 101
+  }
+}
