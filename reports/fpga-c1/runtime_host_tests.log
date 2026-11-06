@@ -1,0 +1,1 @@
+PASS: complete CNN C0 vs mocked-MMIO C1 bit-exact, trained trace tolerance, streaming warmup

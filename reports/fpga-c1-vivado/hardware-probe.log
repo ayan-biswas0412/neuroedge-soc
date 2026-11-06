@@ -1,0 +1,50 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ../hardware/vivado/probe_hardware.tcl
+# open_hw_manager
+# if {[catch {connect_hw_server -url localhost:3121} message]} {
+#     puts "HW_SERVER_UNAVAILABLE: $message"
+#     close_hw_manager
+#     exit 2
+# }
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2023.2
+  **** Build date : Oct 13 2023 at 20:26:23
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2023.2.0
+  ****** Build date   : Oct 10 2023-00:01:56
+    **** Build number : 2023.2.1696910516
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+# set targets [get_hw_targets -quiet]
+# puts "JTAG_TARGET_COUNT: [llength $targets]"
+JTAG_TARGET_COUNT: 0
+# foreach target $targets {
+#     puts "JTAG_TARGET: $target"
+#     current_hw_target $target
+#     if {[catch {open_hw_target} message]} {puts "TARGET_OPEN_FAILED: $message";continue}
+#     foreach device [get_hw_devices -quiet] {puts "JTAG_DEVICE: $device PART=[get_property PART $device]"}
+#     close_hw_target
+# }
+# disconnect_hw_server
+# close_hw_manager
+INFO: [Common 17-206] Exiting Vivado at Tue Nov  3 23:29:16 2026...

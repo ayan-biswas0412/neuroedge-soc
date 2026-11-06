@@ -1,0 +1,13 @@
+{
+  "record": "chb01_15",
+  "raw_samples_per_channel": 921600,
+  "full_pipeline_decisions": 3596,
+  "scored_validation_decisions": 3590,
+  "float_auroc": 0.9968309859154929,
+  "C0_full_pipeline_auroc": 0.9968309859154929,
+  "auroc_drop": 0.0,
+  "max_score_difference": 0.00031179189682006836,
+  "alarm_replay": "PASS",
+  "source": "native C execution, not FPGA",
+  "format": "INT16 MAC operands with float software front/post processing"
+}

@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "environment": "macOS-14.4-arm64-arm-64bit-Mach-O",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests_fpga",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "measurement_tests.log"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-m",
+        "scripts.generate_axi_vectors"
+      ],
+      "exit_code": 0,
+      "log": "vectors.log"
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_sce_axi",
+        "-o",
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/sim",
+        "hardware/rtl/sce_axi_lite.sv",
+        "hardware/rtl/sce_bd_wrapper.v",
+        "hardware/tb/tb_sce_axi.sv"
+      ],
+      "exit_code": 0,
+      "log": "compile_rtl.log"
+    },
+    {
+      "command": [
+        "vvp",
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/sim"
+      ],
+      "exit_code": 0,
+      "log": "rtl.log"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-Isoftware/fpga",
+        "software/fpga/test_driver.c",
+        "software/fpga/sce_driver.c",
+        "-o",
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/test_driver"
+      ],
+      "exit_code": 0,
+      "log": "compile_driver.log"
+    },
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/test_driver"
+      ],
+      "exit_code": 0,
+      "log": "driver.log"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-ffp-contract=off",
+        "-Isoftware/fpga",
+        "software/fpga/test_runtime.c",
+        "software/fpga/neuroedge_runtime.c",
+        "software/fpga/sce_driver.c",
+        "-lm",
+        "-o",
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/test_runtime"
+      ],
+      "exit_code": 0,
+      "log": "compile_runtime.log"
+    },
+    {
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/fpga-c1/test_runtime"
+      ],
+      "exit_code": 0,
+      "log": "runtime_host_tests.log"
+    }
+  ],
+  "rtl_commands": 61,
+  "simulated_kernel_cycles_formula": "2*taps",
+  "cnn_compute_cycles_per_decision": 414720,
+  "nominal_clock_conversion_ms_at_100MHz": 4.1472,
+  "clock_conversion_is_board_measurement": false,
+  "physical_fpga_latency": "NOT MEASURED",
+  "vivado_synthesis": "See reports/fpga-c1-vivado; not assessed by this portable test",
+  "implementation_and_timing": "See reports/fpga-c1-vivado; not assessed by this portable test",
+  "vitis_cross_compile": "See reports/fpga-c1-vivado; not assessed by this portable test",
+  "board_programming": "NOT RUN",
+  "source_sha256": {
+    "hardware/rtl/sce_axi_lite.sv": "6dbbde7e43fbd57e2f6bed4b2cbd28c7bb78110add3baee55d89dacc0b61653d",
+    "hardware/rtl/sce_bd_wrapper.v": "24ec24562d3cbf1653624ed761b934075b8b66b511bedceca7b8e40c34782dcb",
+    "hardware/tb/tb_sce_axi.sv": "a77f433bada1b3bd3821e71ba5603382cd0118698c63dbc354be015c580c6e01",
+    "hardware/vivado/build_c1.tcl": "d975c7071e04405301c52f24e4ff28c724b9bc6ddf31ddb395840bdd91ea30aa",
+    "hardware/vivado/finish_c1.tcl": "fd0afc9ed23603bf499844c136aa775985e41486994bec77bd35cc99459c3726",
+    "hardware/vivado/probe_hardware.tcl": "b9e572a9c0881a094f21ac5f324a0924d466088b0c2db204f8aec473cce9cc6d",
+    "hardware/vivado/program_memtest.tcl": "afbd973c2f8ca3ff03369b1410da6dece7e7eeafa9aeeb811f10858b8312d15e",
+    "hardware/vivado/program_replay.tcl": "bf159cc0f1a29ab3645aa0e1d9a4907438cee932e74f3ad161ffd02f6b044273",
+    "hardware/vivado/resume_c1.tcl": "26ab99c43ffa4cb482c5b6d7a74798687584b35b73fc26f91ffe79776f4f7a9c",
+    "hardware/vivado/urbana_minimal.xdc": "7a44fc502f5572bb79ba40d6c7c032e6f4493ecc23fc755a0c7fa00be1f42bf8",
+    "scripts/analyze_fpga_latency.py": "8394dc0eade3be8a053bd192d46df8a2dd79bd6dc360c2730e7c48fdc5d5f8d7",
+    "scripts/build_fpga_notebook.py": "dda123b79e901e66b995404f8d144c239d2a27bc5dd06dcf94ffe2152bd756be",
+    "scripts/export_fpga_model.py": "26c361604c618da6d35447b52612de84d119936c188c36ba2bde497d6d7c75d9",
+    "scripts/fetch_urbana_reference.py": "d215ceb5bf264396c93238d99e27a692c5f6a592b2abf316dc38710518b911c3",
+    "scripts/generate_axi_vectors.py": "67741a2d5018e9a673482b87f85e904356911d7644a86c55c80f2fe53e2a239c",
+    "scripts/prepare_board_replay.py": "24792521fe2e55a32d63bee2109c7608f25d816fc164380a72000f6afe126cc5",
+    "scripts/verify_c_stream.py": "47b5c3e12bf31c5a7654a9e20553196a60f3921f08849b148fbf2761ed0deb32",
+    "scripts/verify_fpga_c1.py": "3c195b6b258c82a5faf2bbcf6e61c6bc647f6aa49d78a96f24278a0240d4b8cd",
+    "scripts/verify_fpga_runtime.py": "f299c0311e513dec7d8ccf31bcc4c2a0a4df24c0793bc415200df6f5dc28c97f",
+    "software/fpga/README.md": "32fd00b6d57ae3c3ce6e4111e2c12f2aacc70a2e91fc49a3d532cf9a02074492",
+    "software/fpga/board_main.c": "812800faed3d1374cb8d8f94fb62d672e211a2d096da3642709cd28cf8ae86e2",
+    "software/fpga/board_memtest.c": "2410d1ff3b20d931746181d666cf323bcad97cb28df14111ee6d511327206f61",
+    "software/fpga/generated/model.h": "ef9ba2b4aef3db9fb85245f122bfb3e39d5b787cad9bc3d65bafa156df6ca9d7",
+    "software/fpga/generated/replay_config.h": "ec2549417d0800d86b8ea91d0dddeaa064b4bd9028445493d86afac16278fbc6",
+    "software/fpga/generated/smoke_features.h": "1784f1b852b1cf871334bf8776217588b27f7de9be040484e459c85c554f2779",
+    "software/fpga/host_replay.c": "478f79c68f904a8ff59f1bed88d5be1fe92bccdcf1c9f5b6c17d025e9134e084",
+    "software/fpga/neuroedge_runtime.c": "66b995e44965f3e0bc12cffa370435645b85e97b19222bc095dae6fd12752ceb",
+    "software/fpga/neuroedge_runtime.h": "f4e0754bda729dcbd9d55e6bb36436c734f16c8fe3109688ba19b0def8aff035",
+    "software/fpga/sce_driver.c": "7cdd306fd8e2568400b625e40a2c2b31a2c7d4e64cd99231123c07c6a14915ad",
+    "software/fpga/sce_driver.h": "9a82ba3ffee9964d344299db9a3674c2252f4b8c377959d631738a48bd3c5a6a",
+    "software/fpga/test_driver.c": "9352fba1b154b9028eadbad55c9108901916decc98b750e9fd1bcde1b3daa930",
+    "software/fpga/test_runtime.c": "c74ef916c5e284c6bea6025ae8888a47928214d65d2378e03f63757fee630b56",
+    "tests_fpga/__pycache__/test_measurements.cpython-313.pyc": "4560af3035a2f222cdb52b9082ddf8bc6acab3ae568d46d93ee44c9fd3804eda",
+    "tests_fpga/test_measurements.py": "ba3839fe6fc79637aa535f5ea11fdf3740e40513363214602a686f77cadb1e78",
+    "verification/fpga-c1/real_commands.json": "e5cd2a41b83c71b5bf148679993864a2fb72ff5717c72cb63ab9e833b93ee422"
+  }
+}

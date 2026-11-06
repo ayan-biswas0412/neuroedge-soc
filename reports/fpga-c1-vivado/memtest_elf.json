@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "file": "build/fpga-c1/vitis/ddr_memtest/Debug/ddr_memtest.elf",
+  "sha256": "0b387a108cb2573bf1b20f78391c30e4506691de62898943832c81095091f896",
+  "entry": "0x0",
+  "load_segments": [
+    {
+      "start": "0x0",
+      "end_exclusive": "0x28",
+      "bytes_in_memory": 40,
+      "flags": 5
+    },
+    {
+      "start": "0x80000000",
+      "end_exclusive": "0x8000fd48",
+      "bytes_in_memory": 64840,
+      "flags": 7
+    },
+    {
+      "start": "0x8000fd48",
+      "end_exclusive": "0x80030468",
+      "bytes_in_memory": 132896,
+      "flags": 6
+    }
+  ],
+  "physical_execution": "NOT RUN"
+}

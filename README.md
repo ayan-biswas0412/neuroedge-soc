@@ -4,6 +4,17 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
+## FPGA hardware/software bring-up
+
+[Partition and verification notebook](notebooks/FPGA_C1_Partition_and_Verification.ipynb)
+shows the C1 accelerator, simulated cycles and real-EEG C validation.
+[Build/run instructions and register map](software/fpga/README.md),
+[verification report](reports/fpga-c1/report.md).
+
+Direct AXI-Lite RTL and portable software checks pass. Vivado/Vitis integration
+and physical board latency remain unverified because the Linux host is currently
+unreachable and a connected board has not been confirmed. No FPGA speedup is claimed.
+
 ## Real EEG: complete signal-chain notebook
 
 Open [the executed end-to-end notebook](notebooks/NeuroEdge_Real_EEG_End_to_End.ipynb)
