@@ -1,0 +1,26 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source export-final.tcl
+# set root [pwd]
+# set work [file join $root build fpga-c1 vivado]
+# open_project [file join $work neuroedge.xpr]
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/package/eda/xilinx/Vivado/2023.2/data/ip'.
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1659.840 ; gain = 109.695 ; free physical = 143740 ; free virtual = 268687
+# set run_bit [file join [get_property DIRECTORY [get_runs impl_1]] bd_wrapper.bit]
+# file copy -force [file join $work neuroedge.bit] $run_bit
+# write_hw_platform -fixed -include_bit -force -file [file join $work neuroedge.xsa]
+INFO: [Project 1-1918] Creating Hardware Platform: /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge.xsa
+INFO: [Hsi 55-2053] elapsed time for repository (/package/eda/xilinx/Vivado/2023.2/data/embeddedsw) loading 0 seconds
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 10:17:30 2026...

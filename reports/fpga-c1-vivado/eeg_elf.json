@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "file": "build/fpga-c1/vitis/eeg_replay/Debug/eeg_replay.elf",
+  "sha256": "b85e9d6d0c66dd01ea1ed05397c7418962a99c241c92725df61b0d6f56595220",
+  "entry": "0x0",
+  "load_segments": [
+    {
+      "start": "0x0",
+      "end_exclusive": "0x28",
+      "bytes_in_memory": 40,
+      "flags": 5
+    },
+    {
+      "start": "0x80000000",
+      "end_exclusive": "0x8008c3b0",
+      "bytes_in_memory": 574384,
+      "flags": 7
+    }
+  ],
+  "physical_execution": "NOT RUN"
+}

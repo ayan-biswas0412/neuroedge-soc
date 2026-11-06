@@ -1,0 +1,63 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source export-final.tcl
+# set root [pwd]
+# set work [file join $root build fpga-c1 vivado]
+# open_project [file join $work neuroedge.xpr]
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/package/eda/xilinx/Vivado/2023.2/data/ip'.
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 1660.395 ; gain = 117.703 ; free physical = 143432 ; free virtual = 268197
+# open_checkpoint [file join $work neuroedge_final.dcp]
+Command: open_checkpoint /home/ecegrid/a/695r26/neuroedge-c1-25b4cc4/build/fpga-c1/vivado/neuroedge_final.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1671.301 ; gain = 3.969 ; free physical = 143421 ; free virtual = 268188
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.44 . Memory (MB): peak = 2067.523 ; gain = 0.000 ; free physical = 142909 ; free virtual = 267696
+INFO: [Netlist 29-17] Analyzing 1288 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2232.867 ; gain = 0.000 ; free physical = 142971 ; free virtual = 267766
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2780.875 ; gain = 0.000 ; free physical = 142604 ; free virtual = 267334
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2780.875 ; gain = 0.000 ; free physical = 142604 ; free virtual = 267334
+Read PlaceDB: Time (s): cpu = 00:00:00.78 ; elapsed = 00:00:00.81 . Memory (MB): peak = 2789.875 ; gain = 9.000 ; free physical = 142590 ; free virtual = 267321
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2789.875 ; gain = 0.000 ; free physical = 142590 ; free virtual = 267321
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.39 ; elapsed = 00:00:00.42 . Memory (MB): peak = 2798.875 ; gain = 9.000 ; free physical = 142579 ; free virtual = 267310
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2798.875 ; gain = 18.000 ; free physical = 142579 ; free virtual = 267310
+Restored from archive | CPU: 1.280000 secs | Memory: 37.355270 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2798.875 ; gain = 18.000 ; free physical = 142579 ; free virtual = 267310
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2798.875 ; gain = 0.000 ; free physical = 142580 ; free virtual = 267311
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 450 instances were transformed.
+  IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
+  IOBUF_INTERMDISABLE => IOBUF_INTERMDISABLE (IBUF_INTERMDISABLE, OBUFT): 16 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 79 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 6 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 323 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 12 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 11 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2023.2 (64-bit) build 4029153
+open_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2806.875 ; gain = 1146.480 ; free physical = 142592 ; free virtual = 267323
+ERROR: [Common 17-161] Invalid option value '' specified for 'object'.
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 10:16:14 2026...

@@ -1,8 +1,9 @@
 # C0/C1 FPGA bring-up
 
 This is a prepared implementation, **not yet a programmed or timed board**.
-The Vivado host refused SSH during development; Vivado synthesis, route, XSA,
-MicroBlaze cross-compilation and physical replay have not been run for this version.
+Vendor-tool results are recorded separately in `reports/fpga-c1-vivado/`.
+See `docs/fpga-lab-handoff.md` for the reproducible build and lab procedure.
+Physical replay and latency measurements are reserved for the lab.
 
 ## Partition
 
@@ -32,7 +33,7 @@ is unchanged; acceleration is not an accuracy fix.
 python -m scripts.export_fpga_model
 python -m scripts.generate_axi_vectors
 mkdir -p build/fpga-c1
-iverilog -g2012 -s tb_sce_axi -o build/fpga-c1/sim hardware/rtl/sce_axi_lite.sv hardware/tb/tb_sce_axi.sv
+iverilog -g2012 -s tb_sce_axi -o build/fpga-c1/sim hardware/rtl/sce_axi_lite.sv hardware/rtl/sce_bd_wrapper.v hardware/tb/tb_sce_axi.sv
 vvp build/fpga-c1/sim
 cc -std=c11 -O2 -Wall -Wextra -Werror -Isoftware/fpga software/fpga/test_driver.c software/fpga/sce_driver.c -o build/fpga-c1/test_driver
 build/fpga-c1/test_driver
@@ -66,7 +67,7 @@ results cannot be read while busy. Weights persist between commands; all used
 locations must be loaded after reset. No DMA, AXI-stream, TLAST or concurrent
 producer/consumer support is claimed. IRQ is sticky DONE but this driver polls.
 
-## Vivado / Urbana recipe (not executed yet)
+## Vivado / Urbana recipe
 
 Target assumption: Real Digital Urbana V2I1, XC7S50-CSGA324-1, 100 MHz processor/SCE.
 Confirm the actual board before applying its constraints. References:
@@ -78,10 +79,10 @@ python -m scripts.fetch_urbana_reference
 vivado -mode batch -source hardware/vivado/build_c1.tcl
 ```
 
-The script imports the vendor's DDR/MicroBlaze design, resolves unavailable IP
+The script imports the vendor's DDR/MicroBlaze design, resolves supported IP
 versions against the installed catalog, enables FPU, adds the SCE, and connects
 it to the 100 MHz domain. SmartConnect handles its existing DDR clock boundary.
-This migration recipe requires Vivado validation; it is not a validated bitstream.
+Consult the versioned implementation report for the tested tool version and results.
 It reports utilization/DRC/timing and refuses export if setup/hold timing fails.
 MIG physical constraints come from the vendor project. No unconstrained-DDR guess
 or generic board pin mapping is used.
