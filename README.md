@@ -4,6 +4,10 @@ An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
 18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
 with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 
+**New engineers:** Start with the [engineering onboarding guide](docs/engineer-onboarding.md).
+It covers the signal chain, source layout, Python/C/RTL interfaces, reproducible checks,
+Vivado/Vitis build, lab handoff and how to contribute a verified change.
+
 ## FPGA hardware/software bring-up
 
 [Partition and verification notebook](notebooks/FPGA_C1_Partition_and_Verification.ipynb)
@@ -11,9 +15,10 @@ shows the C1 accelerator, simulated cycles and real-EEG C validation.
 [Build/run instructions and register map](software/fpga/README.md),
 [verification report](reports/fpga-c1/report.md).
 
-Direct AXI-Lite RTL and portable software checks pass. Vivado/Vitis integration
-and physical board latency remain unverified because the Linux host is currently
-unreachable and a connected board has not been confirmed. No FPGA speedup is claimed.
+The C1 AXI-Lite design meets routed timing at 100 MHz on the Urbana XC7S50 target.
+Vivado generated the bitstream and XSA, and Vitis built both MicroBlaze executables.
+Physical replay and latency measurements are the next lab gates.
+See the [implementation report](reports/fpga-c1-vivado/report.md) and [lab runbook](docs/fpga-lab-handoff.md).
 
 ## Real EEG: complete signal-chain notebook
 
@@ -32,7 +37,7 @@ Each block gets its own implementation, verification report, and PR. Complete
 Python validation before starting the RTL sequence. Existing HLS results below
 remain prototype evidence.
 
-Current version: **v0.2.0 — sample scaling and causal fixed-point filtering**.
+Versioned block reports cover v0.1.0 through v0.6.0, from signed arithmetic to pooling. The example below selects the v0.2.0 filter regression.
 The arithmetic foundation retains 2,046 vectors and 73,737 rounding comparisons.
 
 - [Filter contract](docs/blocks/filter-v0.2.0.md)
@@ -62,8 +67,7 @@ report on every push and PR. V0 is partial; V1–V4 are not completed by this ve
 | HLS resource estimate, P=16 | 16 DSP, 2,854 LUT, 952 FF |
 | HLS clock period estimate | 6.112 ns against a 10 ns target |
 
-These results cover the compute tile only. Full SoC integration, post-route timing,
-trained-model accuracy, and board validation remain pending.
+These October results describe the standalone HLS tile. The subsequent C1 SoC uses direct RTL.
 
 - [Engineering PowerPoint: pipeline diagrams and HW/SW partitions](output/presentations/NeuroEdge_Engineering_Review_v3.pptx)
 - [PowerPoint: implementation and initial results](output/presentations/NeuroEdge_Initial_Results_v2.pptx)
@@ -94,11 +98,10 @@ Implemented:
 - Parameterized shared dot-product tile and deterministic cross-language vectors.
 - A starting Vitis HLS C-simulation script and optional synthesis step.
 
-Not yet implemented: EDF ingestion, training, calibrated full inference,
-SE/pooling hardware, complete SCE scheduling/interfaces, MicroBlaze firmware,
-Vivado block designs, DMA, or board validation. No accuracy or speedup is measured.
+See the [engineering guide](docs/engineer-onboarding.md) for the trained EDF pipeline,
+MicroBlaze firmware, current verification gates and planned DMA work.
 
-## Linux FPGA workflow
+## Historical Linux HLS workflow
 
 1. Run `make test` on Linux after copying this repository.
 2. Record installed versions (`vivado -version` and the Vitis About/version output).
