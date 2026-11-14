@@ -1,9 +1,9 @@
 # Intermediate C1 milestone
 
 The working intermediate-stage boundary is a reproducible C0/C1 pre-hardware
-system, validated against real EEG and prepared for lab execution. This boundary
-was inferred from the current project and the user's instruction to reserve board
-testing for the lab. A course rubric can impose additional gates.
+system, validated against real EEG and prepared for lab execution. The user confirmed that there is no separate rubric and authorized proceeding
+with the project. Physical board testing is reserved for the lab under the earlier
+handoff instruction.
 
 ## Acceptance checklist
 

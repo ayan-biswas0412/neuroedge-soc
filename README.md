@@ -8,6 +8,10 @@ with a shared convolution engine and MicroBlaze on an Urbana FPGA.
 It covers the signal chain, source layout, Python/C/RTL interfaces, reproducible checks,
 Vivado/Vitis build, lab handoff and how to contribute a verified change.
 
+The [intermediate-stage report](reports/intermediate/report.md) collects the fresh
+C0/C1 acceptance campaign and clean vendor-build evidence. Follow the
+[intermediate workflow](docs/intermediate-milestone.md) to reproduce it.
+
 ## FPGA hardware/software bring-up
 
 [Partition and verification notebook](notebooks/FPGA_C1_Partition_and_Verification.ipynb)

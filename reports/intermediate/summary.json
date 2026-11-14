@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "C1 pre-hardware intermediate milestone",
+  "host_source": "6dbf1eeebec27f82a25d44fe963dc57beb77184d",
+  "vendor_source": "4e312532b7d5b35b58cc330333ef2abc430a2fb6",
+  "fresh_vendor_build_exit_code": 0,
+  "host_campaign": "host/campaign.json",
+  "vendor_checks": "vendor/verification.json",
+  "archive_sha256": "4f9e95c15bf6ea7440174a2804090a4db22482def894ac3cb0e475b0572d0ec1",
+  "archive_files_verified": 15,
+  "physical_testing": "Deferred to user lab session",
+  "remaining_proposal_gates": [
+    "Full integer V0",
+    "Every-intermediate bit-exact V1",
+    "DMA and C2/C3",
+    "Physical V4 and latency/energy"
+  ]
+}
