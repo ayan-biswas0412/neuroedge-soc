@@ -1,5 +1,11 @@
 # Build milestones and acceptance gates
 
+The sequence below preserves the proposal acceptance targets. Current work is
+tracked by the [intermediate C1 milestone](intermediate-milestone.md). The trained
+EEG baseline, mixed-precision C0/C1 runtime and routed FPGA implementation have
+evidence in the engineering guide. Full integer, DMA and physical replay gates
+require the additional checks listed below.
+
 1. **Portable arithmetic foundation (started).** Run `make test`; verify streaming
    alignment, log approximation, CNN boundaries and all lane counts. Current tests
    cover primitives and MAC tiles, not 500 complete EEG windows.
@@ -25,5 +31,5 @@
 
 Confirmed remote environment: ececomp4.ecn.purdue.edu with Vivado/Vitis/HLS 2023.2.
 SSH access works; host tests and P=16 HLS C-simulation/synthesis passed. See
-linux-validation.md. Board availability and downloaded EEG data remain unknown.
+linux-validation.md. Selected CHB-MIT recordings are available locally. Physical board testing is assigned to the user’s lab session.
 The primary checkout is on macOS; FPGA tool runs use the Linux workstation.
