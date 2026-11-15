@@ -56,6 +56,8 @@ set_property top bd_wrapper [current_fileset]
 launch_runs synth_1 -jobs 4
 wait_on_run synth_1
 if {[get_property PROGRESS [get_runs synth_1]] ne "100%"} {error "Synthesis did not complete"}
+add_files -fileset utils_1 -norecurse [file join $root hardware vivado close_timing.tcl]
+set_property STEPS.ROUTE_DESIGN.TCL.POST [file join $root hardware vivado close_timing.tcl] [get_runs impl_1]
 launch_runs impl_1 -to_step route_design -jobs 4
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {error "Implementation did not complete"}

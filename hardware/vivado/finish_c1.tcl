@@ -1,10 +1,4 @@
-# Shared by a fresh build and timing-closure retries on the same routed design.
-# Post-route physical optimization repairs small routing-dominated violations.
-set worst [get_timing_paths -delay_type max -max_paths 1]
-if {[llength $worst] && [get_property SLACK [lindex $worst 0]] < 0} {
-    phys_opt_design -directive AggressiveExplore
-    route_design -directive Explore
-}
+# Export the implementation run that was closed by its route post hook.
 report_timing_summary -file [file join $work timing.rpt]
 report_utilization -file [file join $work utilization.rpt]
 report_drc -file [file join $work drc.rpt]

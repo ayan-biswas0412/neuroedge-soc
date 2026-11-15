@@ -1,0 +1,140 @@
+{
+  "status": "PRE_HARDWARE_BUILD_PASS",
+  "tool_version": "Vivado/Vitis 2023.2",
+  "target": "xc7s50csga324-1",
+  "processor_sce_clock_hz": 100000000,
+  "xsa_bitstream_match": true,
+  "xsa_clock_cache_address_contract": "PASS",
+  "timing": {
+    "setup_slack_ns": 0.013,
+    "hold_slack_ns": 0.023,
+    "pulse_width_slack_ns": 0.187,
+    "setup_failing_endpoints": 0,
+    "hold_failing_endpoints": 0,
+    "pulse_width_failing_endpoints": 0
+  },
+  "drc_warnings": [
+    {
+      "rule": "DPIP-1",
+      "count": 32
+    },
+    {
+      "rule": "REQP-1709",
+      "count": 1
+    }
+  ],
+  "soc_post_route": {
+    "lut": 15444.0,
+    "register": 16681.0,
+    "bram36_equivalent": 27.5,
+    "dsp": 22.0
+  },
+  "sce_synthesis": {
+    "lut": 494.0,
+    "register": 265.0,
+    "bram36_equivalent": 8.5,
+    "dsp": 16.0
+  },
+  "firmware": {
+    "eeg_replay": {
+      "status": "PASS",
+      "file": "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/timing-run-fix/build/fpga-c1/vitis/eeg_replay/Debug/eeg_replay.elf",
+      "sha256": "7f3debf9ff2b556f5788d339849742715bc195e4f118468e83e54169c9d74d91",
+      "entry": "0x0",
+      "load_segments": [
+        {
+          "start": "0x0",
+          "end_exclusive": "0x28",
+          "bytes_in_memory": 40,
+          "flags": 5
+        },
+        {
+          "start": "0x80000000",
+          "end_exclusive": "0x8008c3b0",
+          "bytes_in_memory": 574384,
+          "flags": 7
+        }
+      ],
+      "physical_execution": "NOT RUN"
+    },
+    "ddr_memtest": {
+      "status": "PASS",
+      "file": "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/timing-run-fix/build/fpga-c1/vitis/ddr_memtest/Debug/ddr_memtest.elf",
+      "sha256": "3ad398d820e8e900348494a3f922702612d7fdc2e8b62723ae04843dc64b8630",
+      "entry": "0x0",
+      "load_segments": [
+        {
+          "start": "0x0",
+          "end_exclusive": "0x28",
+          "bytes_in_memory": 40,
+          "flags": 5
+        },
+        {
+          "start": "0x80000000",
+          "end_exclusive": "0x8000fd48",
+          "bytes_in_memory": 64840,
+          "flags": 7
+        },
+        {
+          "start": "0x8000fd48",
+          "end_exclusive": "0x80030468",
+          "bytes_in_memory": 132896,
+          "flags": 6
+        }
+      ],
+      "physical_execution": "NOT RUN"
+    }
+  },
+  "artifacts": {
+    "vivado/neuroedge.bit": {
+      "bytes": 2192118,
+      "sha256": "56432c7a425a90beebda0119f129e0890f8c425aa8876da17efca7704eaea65f"
+    },
+    "vivado/neuroedge.xsa": {
+      "bytes": 680532,
+      "sha256": "3ddc36ca09c1822ffa424035fe3d2e6bf96b8ba94fef33d4e9b337cf40921ad6"
+    },
+    "vitis/eeg_replay/Debug/eeg_replay.elf": {
+      "bytes": 283248,
+      "sha256": "7f3debf9ff2b556f5788d339849742715bc195e4f118468e83e54169c9d74d91"
+    },
+    "vitis/ddr_memtest/Debug/ddr_memtest.elf": {
+      "bytes": 168564,
+      "sha256": "3ad398d820e8e900348494a3f922702612d7fdc2e8b62723ae04843dc64b8630"
+    },
+    "replay.bin": {
+      "bytes": 21427200,
+      "sha256": "6ea06c4eb704201c732e187281812c1831140e958b934719775597e0806b4b5e"
+    }
+  },
+  "board_testing": "NOT RUN: user will test in lab",
+  "physical_latency": "NOT MEASURED",
+  "scope": "C1 INT16 PIO baseline; DMA, final INT8 and C2/C3 are later versions",
+  "source_sha256": {
+    "hardware/rtl/sce_axi_lite.sv": "6dbbde7e43fbd57e2f6bed4b2cbd28c7bb78110add3baee55d89dacc0b61653d",
+    "hardware/rtl/sce_bd_wrapper.v": "24ec24562d3cbf1653624ed761b934075b8b66b511bedceca7b8e40c34782dcb",
+    "hardware/vitis/build_firmware.tcl": "cb774d054a0719306338eb48f60afbce9b3b4c08b91256f2a08bbb1129a8ca69",
+    "hardware/vivado/build_c1.tcl": "1b0ce78a699c773361578df2ef0c45c42e4220274bd1dbd804ec9beab1b6cbfa",
+    "hardware/vivado/close_timing.tcl": "e500d2310d68d33de42cf03462757a5b5e0f254751ffc65cbe3af63d08778e86",
+    "hardware/vivado/finish_c1.tcl": "5eb34782876a504d2deae53768dc05349c04349e46bb706126101ae126e74292",
+    "hardware/vivado/probe_hardware.tcl": "b9e572a9c0881a094f21ac5f324a0924d466088b0c2db204f8aec473cce9cc6d",
+    "hardware/vivado/program_memtest.tcl": "afbd973c2f8ca3ff03369b1410da6dece7e7eeafa9aeeb811f10858b8312d15e",
+    "hardware/vivado/program_replay.tcl": "bf159cc0f1a29ab3645aa0e1d9a4907438cee932e74f3ad161ffd02f6b044273",
+    "hardware/vivado/resume_c1.tcl": "5005d3a8830a867514edf3123f88692c56d44beefc0ea8f030f0a42d0b4ba4ac",
+    "hardware/vivado/urbana_minimal.xdc": "7a44fc502f5572bb79ba40d6c7c032e6f4493ecc23fc755a0c7fa00be1f42bf8",
+    "hardware/vivado/verify_saved_run.tcl": "0a5fd4c85103b7e01d33f97f843c21a2b2a475f9a6a84b3ed4820af86d304695",
+    "software/fpga/README.md": "32fd00b6d57ae3c3ce6e4111e2c12f2aacc70a2e91fc49a3d532cf9a02074492",
+    "software/fpga/board_main.c": "812800faed3d1374cb8d8f94fb62d672e211a2d096da3642709cd28cf8ae86e2",
+    "software/fpga/board_memtest.c": "2410d1ff3b20d931746181d666cf323bcad97cb28df14111ee6d511327206f61",
+    "software/fpga/generated/model.h": "ef9ba2b4aef3db9fb85245f122bfb3e39d5b787cad9bc3d65bafa156df6ca9d7",
+    "software/fpga/generated/replay_config.h": "ec2549417d0800d86b8ea91d0dddeaa064b4bd9028445493d86afac16278fbc6",
+    "software/fpga/generated/smoke_features.h": "1784f1b852b1cf871334bf8776217588b27f7de9be040484e459c85c554f2779",
+    "software/fpga/host_replay.c": "478f79c68f904a8ff59f1bed88d5be1fe92bccdcf1c9f5b6c17d025e9134e084",
+    "software/fpga/neuroedge_runtime.c": "66b995e44965f3e0bc12cffa370435645b85e97b19222bc095dae6fd12752ceb",
+    "software/fpga/neuroedge_runtime.h": "f4e0754bda729dcbd9d55e6bb36436c734f16c8fe3109688ba19b0def8aff035",
+    "software/fpga/sce_driver.c": "7cdd306fd8e2568400b625e40a2c2b31a2c7d4e64cd99231123c07c6a14915ad",
+    "software/fpga/sce_driver.h": "9a82ba3ffee9964d344299db9a3674c2252f4b8c377959d631738a48bd3c5a6a",
+    "software/fpga/test_driver.c": "9352fba1b154b9028eadbad55c9108901916decc98b750e9fd1bcde1b3daa930",
+    "software/fpga/test_runtime.c": "c74ef916c5e284c6bea6025ae8888a47928214d65d2378e03f63757fee630b56"
+  }
+}

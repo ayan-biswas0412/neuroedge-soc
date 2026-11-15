@@ -26,6 +26,32 @@ another EDA tool's libraries, run XSCT through
 Do not move an ELF or replay file into a different hardware version without
 checking its matching source and manifest.
 
+## Inspecting timing in Vivado
+
+The route post-hook closes timing **inside `impl_1`**, refreshes its native
+reports, and lets Vivado save the corrected routed checkpoint. Hardware export
+uses that saved run. No clock period or timing exception is relaxed.
+
+For an existing project built before this correction, close its GUI session and
+run the following from the repository root with Vivado 2023.2 on `PATH`:
+
+```sh
+# Reroutes the existing placed design and regenerates bitstream/XSA.
+vivado -mode batch -source hardware/vivado/resume_c1.tcl
+# Independent process checks the saved design and run-dashboard setup/hold.
+vivado -mode batch -source hardware/vivado/verify_saved_run.tcl
+vivado -mode gui build/fpga-c1/vivado/neuroedge.xpr
+```
+
+Select **Open Implemented Design**, then **Reports → Timing → Report Timing
+Summary**. Close any timing tab retained from the older session. Require
+nonnegative setup, hold and pulse-width slack and zero failing endpoints.
+The independent check writes `build/fpga-c1/vivado/reopened_timing.rpt` and prints
+`SAVED_RUN_TIMING_PASS`; review its report as well. The original flow saved an
+unoptimized `impl_1` while exporting a separately optimized checkpoint, which
+could show a failed native report despite a passing final export. See
+`reports/timing-run-fix/report.md` for the correction and verification evidence.
+
 ## Prepared bundle
 
 After the build, `python3 -m scripts.package_fpga_lab` creates
