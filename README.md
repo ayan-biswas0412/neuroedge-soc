@@ -131,3 +131,9 @@ II=1, AXI packaging and timing closure remain hardware implementation tasks.
 
 Read [the implementation decisions](docs/design.md) and
 [the build milestones](docs/milestones.md) before extending the design.
+
+## Linux workspace backup
+
+The [Linux project backup](linux-backup/README.md) preserves the complete
+2026-11-14 Purdue NeuroEdge workspace, including generated Vivado/Vitis files,
+with checksums and restoration instructions.
