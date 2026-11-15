@@ -1,0 +1,74 @@
+{
+  "target": "Urbana V2I1 XC7S50-CSGA324-1",
+  "physical_board_test": "NOT RUN: reserved for lab",
+  "replay_metadata": {
+    "samples_per_channel": 595200,
+    "channels": 18,
+    "input_base": "0x81000000",
+    "bytes": 21427200,
+    "sha256": "6ea06c4eb704201c732e187281812c1831140e958b934719775597e0806b4b5e",
+    "source_sha256": "c70832d28f4e2905e5f0179fdb7d5ec24c4f24006adf6a9905b60072a75cc630"
+  },
+  "files": {
+    "build/fpga-c1/vivado/neuroedge.bit": {
+      "bytes": 2192118,
+      "sha256": "01f3c7563543c784f1e8c6d783ede1745cb96df82bf85ebec136e51ca7c6194b"
+    },
+    "build/fpga-c1/vivado/neuroedge.xsa": {
+      "bytes": 680532,
+      "sha256": "71d3bdfa867f9e54fd09791ebeb2a9aa323e3bf0cb78fea071e430619fca1901"
+    },
+    "build/fpga-c1/eeg_replay.elf": {
+      "bytes": 283248,
+      "sha256": "7f3debf9ff2b556f5788d339849742715bc195e4f118468e83e54169c9d74d91"
+    },
+    "build/fpga-c1/ddr_memtest.elf": {
+      "bytes": 168564,
+      "sha256": "3ad398d820e8e900348494a3f922702612d7fdc2e8b62723ae04843dc64b8630"
+    },
+    "build/fpga-c1/replay.bin": {
+      "bytes": 21427200,
+      "sha256": "6ea06c4eb704201c732e187281812c1831140e958b934719775597e0806b4b5e"
+    },
+    "build/fpga-c1/replay.json": {
+      "bytes": 272,
+      "sha256": "b7612d2156df886fe9a85d391b04bcbba91c58548e66cbe410c9f3e052604e91"
+    },
+    "docs/fpga-lab-handoff.md": {
+      "bytes": 3720,
+      "sha256": "e182c515ac935b0f4c375a104c7a335df393c2095517f7a4dbeb37af75f585f8"
+    },
+    "hardware/vivado/program_memtest.tcl": {
+      "bytes": 535,
+      "sha256": "afbd973c2f8ca3ff03369b1410da6dece7e7eeafa9aeeb811f10858b8312d15e"
+    },
+    "hardware/vivado/program_replay.tcl": {
+      "bytes": 770,
+      "sha256": "bf159cc0f1a29ab3645aa0e1d9a4907438cee932e74f3ad161ffd02f6b044273"
+    },
+    "hardware/vivado/probe_hardware.tcl": {
+      "bytes": 644,
+      "sha256": "b9e572a9c0881a094f21ac5f324a0924d466088b0c2db204f8aec473cce9cc6d"
+    },
+    "scripts/analyze_fpga_latency.py": {
+      "bytes": 3028,
+      "sha256": "8394dc0eade3be8a053bd192d46df8a2dd79bd6dc360c2730e7c48fdc5d5f8d7"
+    },
+    "reports/fpga-c1-vivado/report.md": {
+      "bytes": 813,
+      "sha256": "b31e653ef425eebb8977b58e8c7d307dc3a8de253c9cbfce056f7794f7e3e084"
+    },
+    "reports/fpga-c1-vivado/verification.json": {
+      "bytes": 5756,
+      "sha256": "2239f6d007cc0d7a9433d6a33f248b534ee3b8349d5ab0ea9adffdac7e22a103"
+    },
+    "reports/fpga-c1-vivado/timing.rpt": {
+      "bytes": 478746,
+      "sha256": "c3d3d110ac9e04664ffd98a0ed749c1e475d5aa2f3688cb0e71a58ca05678c0d"
+    },
+    "reports/fpga-c1-vivado/utilization.rpt": {
+      "bytes": 14855,
+      "sha256": "ef2ad61c0c47f3a0d234ced99fd5d63e7bb209a77e4bc045861201e5a92b4c05"
+    }
+  }
+}

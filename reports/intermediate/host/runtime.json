@@ -1,0 +1,29 @@
+{
+  "mode": "C0 host execution; INT16 convolution operands, INT48 hardware target, float software stages",
+  "trace_logits": [
+    -0.21947050094604492,
+    4.49594783782959
+  ],
+  "trace_float_logits": [
+    -0.21949970722198486,
+    4.495927810668945
+  ],
+  "trace_max_logit_error": 2.9206275939941406e-05,
+  "physical_fpga_latency": "NOT MEASURED",
+  "validation": {
+    "windows": 3590,
+    "float_auroc": 0.9968309859154929,
+    "mixed_c_auroc": 0.9968309859154929,
+    "auroc_drop": 0.0,
+    "max_score_difference": 8.981507118777099e-05,
+    "gate_auroc_drop_le_002": "PASS"
+  },
+  "streaming_frontend": {
+    "decision_end_samples": [
+      1120,
+      1376
+    ],
+    "max_logit_difference_vs_float_reference": 7.05718994140625e-05,
+    "stimulus": "synthetic counts, causal zero state; float filter/DFT rounding differs"
+  }
+}

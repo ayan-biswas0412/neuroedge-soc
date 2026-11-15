@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "baseline_commit": "6dbf1eeebec27f82a25d44fe963dc57beb77184d",
+  "scope": "C1 pre-hardware intermediate milestone",
+  "checks": [
+    {
+      "name": "python_blocks",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 3.385
+    },
+    {
+      "name": "trained_model",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests_eeg",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 3.638
+    },
+    {
+      "name": "rtl_and_host",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.verify_fpga_c1"
+      ],
+      "exit_code": 0,
+      "seconds": 16.177
+    },
+    {
+      "name": "shared_runtime",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-Isoftware/fpga",
+        "-dynamiclib",
+        "software/fpga/neuroedge_runtime.c",
+        "software/fpga/sce_driver.c",
+        "software/fpga/host_replay.c",
+        "-lm",
+        "-o",
+        "build/fpga-c1/libneuroedge.dylib"
+      ],
+      "exit_code": 0,
+      "seconds": 0.279
+    },
+    {
+      "name": "real_cnn_validation",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.verify_fpga_runtime"
+      ],
+      "exit_code": 0,
+      "seconds": 34.448
+    },
+    {
+      "name": "continuous_eeg",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.verify_c_stream"
+      ],
+      "exit_code": 0,
+      "seconds": 15.599
+    },
+    {
+      "name": "eeg_notebook",
+      "command": [
+        "/Users/ayanbiswas/Documents/ChatGPT/soc-project/build/venv/bin/python",
+        "-m",
+        "scripts.build_eeg_notebook",
+        "--execute"
+      ],
+      "exit_code": 0,
+      "seconds": 21.408
+    }
+  ],
+  "elapsed_seconds": 94.945,
+  "source_archive_sha256": "5a9a95adc273dbeaf3cefd4d3c0a81824d058dc8a57939e05e13ae152ac1d98b",
+  "input_sha256": {
+    "data/chbmit/chb01/chb01_15.edf": "00157966600e41bec0754d189d4fb92b020b214cb7e559df1421c6dc29ee8eca",
+    "build/eeg_demo/chb01_15.npz": "23cf3636e7e88c6fe670b67560071eec0ffa03191287a717f0f0b2b76fd0f2d9"
+  },
+  "physical_testing": "Deferred to lab by user",
+  "vendor_build": "See separate fresh-build evidence"
+}
