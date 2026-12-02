@@ -63,10 +63,10 @@ void ne_reset(void){
     memset(alarm_history,0,sizeof(alarm_history));received=frames=alarm_count=alarm_pos=0;
 }
 // C2 uses the same programmable MAC lanes for the 48 real/imaginary kernels.
-static int spectral_dots(ne_dot_fn dot, void *ctx) {
+static int spectral_dots(ne_dot_fn dot, ne_log_frame_fn log_frame, void *ctx) {
     static int16_t kernels[48 * 128];
     static int kernels_ready;
-    static int16_t input[18][128];
+    static int16_t input[18 * 128];
     float scales[18];
     if (!kernels_ready) {
         for (int k = 0; k < 48; ++k)
@@ -85,14 +85,30 @@ static int spectral_dots(ne_dot_fn dot, void *ctx) {
             long q = lroundf(ring[c][(received - 128 + n) % 128] / scales[c]);
             if (q > 32767) q = 32767;
             if (q < -32767) q = -32767;
-            input[c][n] = (int16_t)q;
+            input[c * 128 + n] = (int16_t)q;
         }
+    }
+    if (log_frame) {
+        int32_t logs[18 * 24];
+        int status = log_frame(ctx, input, kernels, logs, frames == 0);
+        if (status) return status;
+        for (int c = 0; c < 18; ++c) {
+            // log2((re²+im²) * scale²) = log2(integer power) + 2*log2(scale).
+            float correction = 2.0f * log2f(scales[c] / 32767.0f);
+            for (int k = 0; k < 24; ++k) {
+                int32_t raw = logs[c * 24 + k];
+                float log_power = raw == INT32_MIN ? 0 : (float)raw / 4096.0f + correction;
+                logs_ring[c][k][frames % 32] =
+                    (log_power > 0 ? log_power : 0) - ne_offsets[c];
+            }
+        }
+        return 0;
     }
     // Load each group once and reuse it across all 18 channels of this frame.
     for (int group = 0; group < 48; group += 16) {
         for (int c = 0; c < 18; ++c) {
             int64_t sums[16];
-            int status = dot(ctx, input[c], kernels + group * 128, 128, 16, sums, c == 0);
+            int status = dot(ctx, input + c * 128, kernels + group * 128, 128, 16, sums, c == 0);
             if (status) return status;
             float scale = scales[c] / 32767.0f;
             for (int k = 0; k < 16; k += 2) {
@@ -106,8 +122,8 @@ static int spectral_dots(ne_dot_fn dot, void *ctx) {
     return 0;
 }
 
-int ne_push_counts_partition(const int16_t samples[18],float logits[2],float *score,int *alarm,
-                             ne_dot_fn dot,ne_dot_fn spectral,void *ctx){
+static int push_counts(const int16_t samples[18],float logits[2],float *score,int *alarm,
+                       ne_dot_fn dot,ne_dot_fn spectral,ne_log_frame_fn log_frame,void *ctx){
     if(!samples || !logits || !score || !alarm || !dot)return -1;
     for(int c=0;c<18;c++){
         float x=samples[c];
@@ -120,8 +136,8 @@ int ne_push_counts_partition(const int16_t samples[18],float logits[2],float *sc
     }
     received++;
     if(received<128 || (received-128)%32)return 0;
-    if(spectral){
-        int status=spectral_dots(spectral,ctx);
+    if(spectral || log_frame){
+        int status=spectral_dots(spectral,log_frame,ctx);
         if(status)return status;
     }else for(int c=0;c<18;c++)for(int k=0;k<24;k++){
         float re=0,im=0;
@@ -149,4 +165,15 @@ int ne_push_counts_partition(const int16_t samples[18],float logits[2],float *sc
 
 int ne_push_counts(const int16_t samples[18],float logits[2],float *score,int *alarm,ne_dot_fn dot,void *ctx){
     return ne_push_counts_partition(samples,logits,score,alarm,dot,0,ctx);
+}
+
+int ne_push_counts_partition(const int16_t samples[18],float logits[2],float *score,int *alarm,
+                             ne_dot_fn dot,ne_dot_fn spectral,void *ctx){
+    return push_counts(samples,logits,score,alarm,dot,spectral,0,ctx);
+}
+
+int ne_push_counts_c3(const int16_t samples[18],float logits[2],float *score,int *alarm,
+                      ne_dot_fn dot,ne_log_frame_fn log_frame,void *ctx){
+    if(!log_frame)return -1;
+    return push_counts(samples,logits,score,alarm,dot,0,log_frame,ctx);
 }
