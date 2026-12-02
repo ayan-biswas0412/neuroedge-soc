@@ -9,4 +9,6 @@ int ne_infer(const float *features,float logits[2],ne_dot_fn dot,void *context);
 void ne_reset(void);
 // One time sample, 18 channels, at 256 Hz. 1=decision, 0=warming/accumulating, negative=error.
 int ne_push_counts(const int16_t samples[18],float logits[2],float *score,int *alarm,ne_dot_fn dot,void *context);
+// Optional spectral callback uses quantized DFT operands; null retains the float DFT.
+int ne_push_counts_partition(const int16_t[18],float[2],float *,int *,ne_dot_fn,ne_dot_fn,void *);
 #endif
