@@ -1,0 +1,22 @@
+{
+  "C0": {
+    "decisions": 28,
+    "host_board_alarm_matches": 28,
+    "max_score_difference_including_uart_rounding": 5.108909606477141e-07
+  },
+  "C1": {
+    "decisions": 28,
+    "host_board_alarm_matches": 28,
+    "max_score_difference_including_uart_rounding": 5.108909606477141e-07
+  },
+  "C2": {
+    "decisions": 28,
+    "host_board_alarm_matches": 28,
+    "max_score_difference_including_uart_rounding": 4.916229248141946e-07
+  },
+  "C3": {
+    "decisions": 28,
+    "host_board_alarm_matches": 28,
+    "max_score_difference_including_uart_rounding": 5.11390686019908e-07
+  }
+}

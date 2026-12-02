@@ -1,0 +1,82 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source hardware/vivado/verify_saved_run.tcl
+# set root [file normalize [file join [file dirname [info script]] ../..]]
+# set work [file join $root build fpga-c1 vivado]
+# open_project [file join $work neuroedge.xpr]
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/package/eda/xilinx/Vivado/2023.2/data/ip'.
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1659.547 ; gain = 149.703 ; free physical = 21459 ; free virtual = 241868
+# set report_failures [glob -nocomplain -directory [get_property DIRECTORY [get_runs impl_1]] .impl_1_route_report_*.fail]
+# if {[llength $report_failures]} {error "Native report generation failed: $report_failures"}
+# open_run impl_1
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.45 . Memory (MB): peak = 2064.746 ; gain = 0.000 ; free physical = 21220 ; free virtual = 241682
+INFO: [Netlist 29-17] Analyzing 1466 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2231.059 ; gain = 0.000 ; free physical = 20960 ; free virtual = 241434
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2781.074 ; gain = 0.000 ; free physical = 20426 ; free virtual = 240906
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2781.074 ; gain = 0.000 ; free physical = 20426 ; free virtual = 240906
+Read PlaceDB: Time (s): cpu = 00:00:00.85 ; elapsed = 00:00:00.85 . Memory (MB): peak = 2796.051 ; gain = 14.977 ; free physical = 20351 ; free virtual = 240832
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2796.051 ; gain = 0.000 ; free physical = 20351 ; free virtual = 240832
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.43 . Memory (MB): peak = 2804.051 ; gain = 8.000 ; free physical = 20318 ; free virtual = 240800
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2804.051 ; gain = 22.977 ; free physical = 20318 ; free virtual = 240800
+Restored from archive | CPU: 1.350000 secs | Memory: 41.986320 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2804.051 ; gain = 22.977 ; free physical = 20318 ; free virtual = 240800
+Generating merged BMM file for the design top 'bd_wrapper'...
+INFO: [Memdata 28-144] Successfully populated the BRAM INIT strings from the following elf files: /home/ecegrid/a/695r26/neuroedge-c3-bram/build/fpga-c1/vivado/neuroedge.gen/sources_1/bd/bd/ip/bd_microblaze_0_0/data/mb_bootloop_le.elf
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3108.199 ; gain = 0.000 ; free physical = 19870 ; free virtual = 240368
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 459 instances were transformed.
+  IOBUFDS_INTERMDISABLE => IOBUFDS_INTERMDISABLE (IBUFDS_INTERMDISABLE_INT(x2), INV, OBUFTDS(x2)): 2 instances
+  IOBUF_INTERMDISABLE => IOBUF_INTERMDISABLE (IBUF_INTERMDISABLE, OBUFT): 16 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 79 instances
+  OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 6 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 327 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 12 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 11 instances
+  SRLC16E => SRL16E: 4 instances
+  SRLC32E => SRL16E: 1 instance
+
+open_run: Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 3108.199 ; gain = 1448.652 ; free physical = 19868 ; free virtual = 240365
+# report_timing_summary -file [file join $work reopened_timing.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+# set setup [get_property SLACK [lindex [get_timing_paths -delay_type max -max_paths 1] 0]]
+# set hold [get_property SLACK [lindex [get_timing_paths -delay_type min -max_paths 1] 0]]
+# set run_setup [get_property STATS.WNS [get_runs impl_1]]
+# set run_hold [get_property STATS.WHS [get_runs impl_1]]
+# puts "REOPENED_SETUP_NS: $setup"
+REOPENED_SETUP_NS: 0.194
+# puts "REOPENED_HOLD_NS: $hold"
+REOPENED_HOLD_NS: 0.019
+# puts "RUN_SETUP_NS: $run_setup"
+RUN_SETUP_NS: 0.193757
+# puts "RUN_HOLD_NS: $run_hold"
+RUN_HOLD_NS: 0.019110
+# if {$setup < 0 || $hold < 0 || $run_setup eq "" || $run_hold eq "" ||
+#     $run_setup < 0 || $run_hold < 0} {error "Saved implementation run fails timing"}
+# puts "SAVED_RUN_TIMING_PASS"
+SAVED_RUN_TIMING_PASS
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 16:19:59 2026...

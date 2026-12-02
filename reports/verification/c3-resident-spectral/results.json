@@ -1,0 +1,142 @@
+{
+  "C0": {
+    "decisions": 28,
+    "alarm_matches_c0": 28,
+    "median_ms_excluding_first": 1217.9522,
+    "median_transfer_ms": 0.0,
+    "median_accelerator_ms": 0.0,
+    "median_readback_ms": 0.0,
+    "median_other_ms": 1217.9522,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    },
+    "median_mac_ms": 0.0
+  },
+  "C1": {
+    "decisions": 28,
+    "alarm_matches_c0": 28,
+    "median_ms_excluding_first": 760.36371,
+    "median_transfer_ms": 125.63468,
+    "median_accelerator_ms": 2.09856,
+    "median_readback_ms": 22.0949,
+    "median_other_ms": 610.53438,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    },
+    "median_mac_ms": 2.09856
+  },
+  "C2": {
+    "decisions": 28,
+    "alarm_matches_c0": 28,
+    "median_ms_excluding_first": 676.51217,
+    "median_transfer_ms": 187.06597,
+    "median_accelerator_ms": 2.66016,
+    "median_readback_ms": 29.74037,
+    "median_other_ms": 457.09717,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    },
+    "median_mac_ms": 2.66016
+  },
+  "C3": {
+    "decisions": 28,
+    "alarm_matches_c0": 28,
+    "median_ms_excluding_first": 540.76221,
+    "median_transfer_ms": 137.83215,
+    "median_accelerator_ms": 2.9712,
+    "median_readback_ms": 24.82074,
+    "median_other_ms": 375.14792,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    }
+  },
+  "c2_speedup_vs_c0": 1.8003404136839105,
+  "c2_speedup_vs_c1": 1.123946831584715,
+  "c3_speedup_vs_c0": 2.2522879326201437,
+  "c3_speedup_vs_c2": 1.2510344796467934,
+  "median_speedup": 1.6018021165160552
+}
