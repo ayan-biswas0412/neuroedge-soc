@@ -1,0 +1,2 @@
+PASS: 96 C3 spectral bins; resident groups, zero and signed extremes; 202 cycles/group
+PASS: 85 AXI/RTL commands; randomized AW/W and B/R stalls; abort/reset/error tests

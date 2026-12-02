@@ -8,4 +8,5 @@ typedef struct {void *io; sce_read_fn read; sce_write_fn write; uint32_t timeout
 int sce_init(sce_device *dev);
 uint64_t sce_ticks(sce_device *dev);
 int sce_dot_hw(void *context,const int16_t *x,const int16_t *weights,int taps,int lanes,int64_t *result,int load_weights);
+int sce_log_frame_hw(void *,const int16_t *,const int16_t *,int32_t *,int);
 #endif

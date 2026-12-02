@@ -29,6 +29,19 @@ If using the Vitis Unified debugger instead, run the same command with
 launch configuration. Stop at `main`, load `demo-replay.bin` at `0x81000000`
 in the Vitis XSDB Console using `dow -data`, and resume.
 
+## Four-mode C3 demo
+
+Run on `ee217lnx11` with the same board and UART:
+
+```bash
+cd /home/ecegrid/a/695r26/neuroedge-c3-bram/demo
+python3 run.py --uart /dev/ttyUSB1
+```
+
+C3 adds resident DFT weights, shared sample staging and FPGA power/log2.
+It uses the C3-capable bitstream bundled with the demo. C0/C1/C2 are measured
+in the same build for a direct comparison.
+
 ## Three-mode C2 demo
 
 On the Purdue lab machine:
@@ -71,5 +84,5 @@ python3 hardware/demo/prepare.py /path/to/working/build/fpga-c1 /path/to/new-dem
 
 The input directory must have the verified held-out `replay.bin` and existing
 optimized Vitis Unified `eeg_replay` build. The prepared directory includes
-the shortened ELF, clip, source, and runner. Add `--c2` to prepare the three-mode firmware. Copy the matching corrected
+the shortened ELF, clip, source, and runner. Add `--c2` for three modes or `--c3` for all four. A C3-capable bitstream is required for the four-mode demo. Copy the matching corrected
 `neuroedge.bit` into the prepared directory before running.

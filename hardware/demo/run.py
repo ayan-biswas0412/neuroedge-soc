@@ -77,7 +77,7 @@ def summarize(text, clip):
             raise ValueError(f"Incomplete {mode} timing data")
         for row in rows:
             parts = ("transfer_cycles", "mac_cycles", "readback_cycles", "other_cycles")
-            if (row["match"] not in (("0", "1") if mode == "C2" else ("1",)) or row["source"] != "board"
+            if (row["match"] not in (("0", "1") if mode in ("C2", "C3") else ("1",)) or row["source"] != "board"
                     or int(row["clock_hz"]) != 100_000_000
                     or sum(int(row[key]) for key in parts) != int(row["total_cycles"])):
                 raise ValueError(f"Invalid {mode} timing row: {row}")
@@ -96,26 +96,29 @@ def summarize(text, clip):
             "median_ms_excluding_first": statistics.median(
                 int(row["total_cycles"]) / 100_000 for row in steady
             ),
-            "median_mac_ms": statistics.median(
-                int(row["mac_cycles"]) / 100_000 for row in steady
-            ),
+            **{
+                "median_" + key.replace("_cycles", "_ms").replace("mac_", "accelerator_"):
+                    statistics.median(int(row[key]) / 100_000 for row in steady)
+                for key in ("transfer_cycles", "mac_cycles", "readback_cycles", "other_cycles")
+            },
             "alarm_decisions": [int(match[1]) for match in scores if match[3] == "1"],
             "alarm_confusion": alarm_confusion(clip, [int(match[3]) for match in scores]),
             "scores_and_alarms": [(int(match[2]), int(match[3])) for match in scores],
         }
+        if mode != "C3":
+            metrics[mode]["median_mac_ms"] = metrics[mode]["median_accelerator_ms"]
     if metrics["C0"]["scores_and_alarms"] != metrics["C1"]["scores_and_alarms"]:
         raise ValueError("C0/C1 serial detector output differs")
     if not metrics["C1"]["alarm_decisions"]:
         raise ValueError("Demo clip produced no alarm")
     for mode in metrics:
         metrics[mode].pop("scores_and_alarms")
-    if "C2" in metrics:
-        metrics["c2_speedup_vs_c0"] = (
-            metrics["C0"]["median_ms_excluding_first"] / metrics["C2"]["median_ms_excluding_first"]
-        )
-        metrics["c2_speedup_vs_c1"] = (
-            metrics["C1"]["median_ms_excluding_first"] / metrics["C2"]["median_ms_excluding_first"]
-        )
+    for mode, predecessor in zip(modes[2:], modes[1:]):
+        for reference in ("C0", predecessor):
+            metrics[f"{mode.lower()}_speedup_vs_{reference.lower()}"] = (
+                metrics[reference]["median_ms_excluding_first"] /
+                metrics[mode]["median_ms_excluding_first"]
+            )
     metrics["median_speedup"] = (
         metrics["C0"]["median_ms_excluding_first"] / metrics["C1"]["median_ms_excluding_first"]
     )
@@ -144,7 +147,7 @@ def main():
     server = launcher = None
     print(f"Capturing {args.uart} at 115200 baud. Logs: {out}", flush=True)
     try:
-        with (out / "xsdb.log").open("wb") as xslog, (out / "uart.log").open("wb") as raw:
+        with (out / "xsdb.log").open("wb") as xslog, (out / "uart.log").open("wb", buffering=0) as raw:
             if not args.listen_only:
                 if not hardware_server_ready():
                     with (out / "hw_server.log").open("wb") as serverlog:
@@ -165,7 +168,7 @@ def main():
                     stdout=xslog, stderr=subprocess.STDOUT,
                 )
             seen, stream, pending = set(), [], b""
-            deadline = time.monotonic() + 240
+            deadline = time.monotonic() + (360 if "C3" in modes else 240)
             while time.monotonic() < deadline and seen != set(modes):
                 if launcher is not None and launcher.poll() not in (None, 0):
                     raise RuntimeError("FPGA/application launch failed; see xsdb.log")
@@ -180,14 +183,14 @@ def main():
                     stream.append(text)
                     if text.startswith("ERROR,"):
                         raise RuntimeError(text)
-                    passed = re.fullmatch(rf"PASS,(C[0-2]),{expected} (?:bit-exact|quantized spectral) replay decisions", text)
+                    passed = re.fullmatch(rf"PASS,(C[0-3]),{expected} (?:bit-exact|quantized spectral|resident spectral power/log) replay decisions", text)
                     if passed and passed[1] in modes:
                         seen.add(passed[1])
                         print(text, flush=True)
                     elif text.startswith("NEUROEDGE"):
                         print(text, flush=True)
                     else:
-                        score = re.fullmatch(r"EEG,(C[0-2]),(\d+),score_ppm=(\d+),alarm=([01])", text)
+                        score = re.fullmatch(r"EEG,(C[0-3]),(\d+),score_ppm=(\d+),alarm=([01])", text)
                         if score:
                             mode, decision, ppm, alarm = score.groups()
                             t = decision_end_seconds(clip, int(decision))
@@ -210,10 +213,13 @@ def main():
                 print(f"{mode} median {data['median_ms_excluding_first']:.1f} ms "
                       f"({data['decisions']} decisions, first excluded from median)")
             print(f"C1 speedup vs C0: {metrics['median_speedup']:.2f}x")
-            if "C2" in metrics:
-                print(f"C2 speedup vs C0: {metrics['c2_speedup_vs_c0']:.2f}x")
-                print(f"C2 speedup vs C1: {metrics['c2_speedup_vs_c1']:.2f}x")
-                print(f"C2 alarm agreement with C0: {metrics['C2']['alarm_matches_c0']}/{expected}")
+            for mode, predecessor in zip(modes[2:], modes[1:]):
+                key = mode.lower()
+                print(f"{mode} speedup vs C0: {metrics[f'{key}_speedup_vs_c0']:.2f}x")
+                print(f"{mode} speedup vs {predecessor}: "
+                      f"{metrics[f'{key}_speedup_vs_{predecessor.lower()}']:.2f}x")
+                matches = metrics[mode]["alarm_matches_c0"]
+                print(f"{mode} alarm agreement with C0: {matches}/{expected}")
     finally:
         os.close(fd)
         for proc in (launcher, server):

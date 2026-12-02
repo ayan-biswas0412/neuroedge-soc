@@ -30,14 +30,14 @@ def main():
     if passed:
         content=(build/'rtl_cycles.csv').read_text();(reports/'rtl_cycles.csv').write_text(content)
         rows=list(csv.DictReader(content.splitlines()))
-        assert all(int(r['compute_cycles'])==2*int(r['taps']) for r in rows)
+        assert all(int(r['compute_cycles'])==int(r['taps'])+2 for r in rows)
     paths=[]
     for folder in ['hardware/rtl','hardware/tb','hardware/vivado','software/fpga','verification/fpga-c1','tests_fpga']:
         paths.extend(p for p in (ROOT/folder).rglob('*') if p.is_file())
     paths += [ROOT/'scripts'/name for name in ['verify_fpga_c1.py','export_fpga_model.py','generate_axi_vectors.py','verify_fpga_runtime.py','verify_c_stream.py','prepare_board_replay.py','analyze_fpga_latency.py','fetch_urbana_reference.py','build_fpga_notebook.py']]
     result={'status':'PASS' if passed else 'FAIL','environment':platform.platform(),'commands':checks,
-            'rtl_commands':len(rows),'simulated_kernel_cycles_formula':'2*taps','cnn_compute_cycles_per_decision':414720,
-            'nominal_clock_conversion_ms_at_100MHz':4.1472,'clock_conversion_is_board_measurement':False,
+            'rtl_commands':len(rows),'simulated_kernel_cycles_formula':'taps+2','cnn_compute_cycles_per_decision':209856,
+            'nominal_clock_conversion_ms_at_100MHz':2.09856,'clock_conversion_is_board_measurement':False,
             'physical_fpga_latency':'NOT MEASURED','vivado_synthesis':'See reports/fpga-c1-vivado; not assessed by this portable test',
             'implementation_and_timing':'See reports/fpga-c1-vivado; not assessed by this portable test','vitis_cross_compile':'See reports/fpga-c1-vivado; not assessed by this portable test','board_programming':'NOT RUN',
             'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}}

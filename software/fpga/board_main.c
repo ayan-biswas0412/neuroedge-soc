@@ -25,6 +25,10 @@ static int measured_dot(void *ctx,const int16_t *x,const int16_t *w,int taps,int
     sce_device *d=ctx;int rc=sce_dot_hw(ctx,x,w,taps,lanes,out,load);
     transfer+=d->last_transfer_cycles;compute+=d->last_compute_cycles;readback+=d->last_readback_cycles;return rc;
 }
+static int measured_frame(void *ctx,const int16_t *x,const int16_t *w,int32_t *out,int load){
+    sce_device *d=ctx;int rc=sce_log_frame_hw(ctx,x,w,out,load);
+    transfer+=d->last_transfer_cycles;compute+=d->last_compute_cycles;readback+=d->last_readback_cycles;return rc;
+}
 int main(void){
     // SCE address is outside the cached DDR region. No DMA coherency in C1 PIO.
     sce_device dev={(void *)(UINTPTR)NE_SCE_BASE,io_read,io_write,100000,0,0,0};
@@ -37,7 +41,8 @@ int main(void){
         for(unsigned n=0;n<NE_INPUT_SAMPLES;n++){
             int16_t sample[18];for(int c=0;c<18;c++){unsigned address=(n*18+c)*2;uint16_t v=input[address]|((uint16_t)input[address+1]<<8);sample[c]=(v&0x8000)?(int16_t)(-1-(int32_t)(uint16_t)~v):(int16_t)v;}
             float logits[2],score;int alarm;
-            int ready=ne_push_counts_partition(sample,logits,&score,&alarm,mode?measured_dot:ne_dot_sw,
+            int ready=mode==3 ? ne_push_counts_c3(sample,logits,&score,&alarm,measured_dot,measured_frame,&dev) :
+                      ne_push_counts_partition(sample,logits,&score,&alarm,mode?measured_dot:ne_dot_sw,
                                                   mode==2?measured_dot:0,mode?&dev:0);
             if(ready<0){printf("ERROR,runtime,%d\n",ready);return 2;}
             if(ready){
@@ -63,7 +68,8 @@ int main(void){
                 decision++;transfer=compute=readback=0;begin=sce_ticks(&dev);
             }
         }
-        if(mode==2)printf("PASS,C2,%d quantized spectral replay decisions\n",decision);
+        if(mode==3)printf("PASS,C3,%d resident spectral power/log replay decisions\n",decision);
+        else if(mode==2)printf("PASS,C2,%d quantized spectral replay decisions\n",decision);
         else printf("PASS,C%d,%d bit-exact replay decisions\n",mode,decision);
     }
     return 0;

@@ -1,0 +1,11 @@
+{
+  "source": "native C; software emulation of exact integer MAC sums",
+  "record": "chb01_15",
+  "decisions": 3590,
+  "c0_auroc": 0.9968309859154929,
+  "c2_auroc": 0.996838028169014,
+  "auroc_drop": -7.042253521105657e-06,
+  "max_score_difference": 0.0021880269050598145,
+  "alarm_matches": 3590,
+  "status": "PASS"
+}
