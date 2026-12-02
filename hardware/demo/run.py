@@ -43,7 +43,28 @@ def hardware_server_ready():
         return False
 
 
-def summarize(text, expected):
+def decision_end_seconds(clip, index):
+    return clip["start_seconds"] + (
+        clip["first_decision_samples"] + index * clip["decision_hop_samples"]
+    ) / clip["sample_rate_hz"]
+
+
+def alarm_confusion(clip, alarms):
+    """Apply the project labeling rule to the newest one-second interval."""
+    counts = dict(tp=0, tn=0, fp=0, fn=0)
+    for index, alarm in enumerate(alarms):
+        end = decision_end_seconds(clip, index)
+        overlap = sum(
+            max(0, min(end, stop) - max(end - 1, start))
+            for start, stop in clip["seizure_intervals_seconds"]
+        )
+        positive = overlap >= 0.5
+        counts[("t" if positive == bool(alarm) else "f") + ("p" if alarm else "n")] += 1
+    return {**counts, "accuracy": (counts["tp"] + counts["tn"]) / len(alarms)}
+
+
+def summarize(text, clip):
+    expected = clip["expected_decisions_per_mode"]
     lines = text.splitlines()
     timing = list(csv.DictReader(
         line for line in lines if line.startswith(("config,", "C0,", "C1,"))
@@ -77,6 +98,7 @@ def summarize(text, expected):
                 int(row["mac_cycles"]) / 100_000 for row in steady
             ),
             "alarm_decisions": [int(match[1]) for match in scores if match[3] == "1"],
+            "alarm_confusion": alarm_confusion(clip, [int(match[3]) for match in scores]),
             "scores_and_alarms": [(int(match[2]), int(match[3])) for match in scores],
         }
     if metrics["C0"]["scores_and_alarms"] != metrics["C1"]["scores_and_alarms"]:
@@ -158,17 +180,23 @@ def main():
                         score = re.fullmatch(r"EEG,(C[01]),(\d+),score_ppm=(\d+),alarm=([01])", text)
                         if score:
                             mode, decision, ppm, alarm = score.groups()
-                            t = clip["start_seconds"] + 4.375 + int(decision)
+                            t = decision_end_seconds(clip, int(decision))
                             minutes, seconds = divmod(t, 60)
                             print(f"{mode} | recording {int(minutes):02d}:{seconds:06.3f} | "
                                   f"score {int(ppm) / 10000:6.2f}% | "
                                   f"{'ALARM' if alarm == '1' else 'no alarm'}", flush=True)
             if seen != {"C0", "C1"}:
                 raise TimeoutError(f"Incomplete USB UART replay; see {out}")
-            metrics = summarize("\n".join(stream), expected)
+            metrics = summarize("\n".join(stream), clip)
             (out / "results.json").write_text(json.dumps(metrics, indent=2) + "\n")
+            print("\nAlarm accuracy on this demo clip (all decisions)")
             for mode in ("C0", "C1"):
                 data = metrics[mode]
+                alarm = data["alarm_confusion"]
+                correct = alarm["tp"] + alarm["tn"]
+                print(f"{mode}  TP={alarm['tp']}  TN={alarm['tn']}  FP={alarm['fp']}  "
+                      f"FN={alarm['fn']}  accuracy={alarm['accuracy']:.2%} "
+                      f"({correct}/{data['decisions']})")
                 print(f"{mode} median {data['median_ms_excluding_first']:.1f} ms "
                       f"({data['decisions']} decisions, first excluded from median)")
             print(f"Measured demo speedup: {metrics['median_speedup']:.2f}x")

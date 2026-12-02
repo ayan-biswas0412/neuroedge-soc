@@ -1,0 +1,61 @@
+{
+  "C0": {
+    "decisions": 28,
+    "median_ms_excluding_first": 1216.37064,
+    "median_mac_ms": 0.0,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    }
+  },
+  "C1": {
+    "decisions": 28,
+    "median_ms_excluding_first": 759.18472,
+    "median_mac_ms": 2.09856,
+    "alarm_decisions": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "alarm_confusion": {
+      "tp": 15,
+      "tn": 11,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9285714285714286
+    }
+  },
+  "median_speedup": 1.6022064300767278
+}
