@@ -5,7 +5,9 @@ the FPGA over JTAG and loads a 32-second prerecorded CHB-MIT excerpt into DDR.
 The same 28 windows run through C0 (MicroBlaze) and C1 (MicroBlaze plus FPGA
 convolution). The terminal shows the actual USB UART scores and alarms. The
 run passes only if the firmware reports both passes and the scores and alarms
-match across modes.
+match across C0 and C1. The optional C2 mode reports alarm agreement, accuracy
+and speedup against C0 and C1. C2 quantizes the spectral operands, so its logits
+and scores may differ.
 
 ## Run on ee217lnx11
 
@@ -26,6 +28,21 @@ If using the Vitis Unified debugger instead, run the same command with
 `--listen-only` first. Select the demo bitstream and `demo.elf` in the hardware
 launch configuration. Stop at `main`, load `demo-replay.bin` at `0x81000000`
 in the Vitis XSDB Console using `dow -data`, and resume.
+
+## Three-mode C2 demo
+
+On the Purdue lab machine:
+
+```bash
+cd /home/ecegrid/a/695r26/neuroedge-c2-demo/demo
+python3 run.py --uart /dev/ttyUSB1
+```
+
+C2 uses the same 16-lane SCE and AXI-Lite PIO path for both the 128-tap
+Hann DFT dot products and the CNN convolution dot products. MicroBlaze
+still filters the signal, quantizes spectral inputs, computes power/log,
+and performs the remaining classification and alarm steps. The demo measures
+actual configured board cycles without counting console printing.
 
 ## What to show
 
@@ -54,5 +71,5 @@ python3 hardware/demo/prepare.py /path/to/working/build/fpga-c1 /path/to/new-dem
 
 The input directory must have the verified held-out `replay.bin` and existing
 optimized Vitis Unified `eeg_replay` build. The prepared directory includes
-the shortened ELF, clip, source, and runner. Copy the matching corrected
+the shortened ELF, clip, source, and runner. Add `--c2` to prepare the three-mode firmware. Copy the matching corrected
 `neuroedge.bit` into the prepared directory before running.

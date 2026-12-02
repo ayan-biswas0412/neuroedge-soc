@@ -65,18 +65,19 @@ def alarm_confusion(clip, alarms):
 
 def summarize(text, clip):
     expected = clip["expected_decisions_per_mode"]
+    modes = tuple(clip.get("modes", ("C0", "C1")))
     lines = text.splitlines()
     timing = list(csv.DictReader(
-        line for line in lines if line.startswith(("config,", "C0,", "C1,"))
+        line for line in lines if line.startswith(("config,", *(mode + "," for mode in modes)))
     ))
     metrics = {}
-    for mode in ("C0", "C1"):
+    for mode in modes:
         rows = [row for row in timing if row["config"] == mode]
         if [int(row["decision"]) for row in rows] != list(range(expected)):
             raise ValueError(f"Incomplete {mode} timing data")
         for row in rows:
             parts = ("transfer_cycles", "mac_cycles", "readback_cycles", "other_cycles")
-            if (row["match"] != "1" or row["source"] != "board"
+            if (row["match"] not in (("0", "1") if mode == "C2" else ("1",)) or row["source"] != "board"
                     or int(row["clock_hz"]) != 100_000_000
                     or sum(int(row[key]) for key in parts) != int(row["total_cycles"])):
                 raise ValueError(f"Invalid {mode} timing row: {row}")
@@ -91,6 +92,7 @@ def summarize(text, clip):
             raise ValueError(f"Incomplete {mode} detector output")
         metrics[mode] = {
             "decisions": len(rows),
+            "alarm_matches_c0": sum(row["match"] == "1" for row in rows),
             "median_ms_excluding_first": statistics.median(
                 int(row["total_cycles"]) / 100_000 for row in steady
             ),
@@ -107,6 +109,13 @@ def summarize(text, clip):
         raise ValueError("Demo clip produced no alarm")
     for mode in metrics:
         metrics[mode].pop("scores_and_alarms")
+    if "C2" in metrics:
+        metrics["c2_speedup_vs_c0"] = (
+            metrics["C0"]["median_ms_excluding_first"] / metrics["C2"]["median_ms_excluding_first"]
+        )
+        metrics["c2_speedup_vs_c1"] = (
+            metrics["C1"]["median_ms_excluding_first"] / metrics["C2"]["median_ms_excluding_first"]
+        )
     metrics["median_speedup"] = (
         metrics["C0"]["median_ms_excluding_first"] / metrics["C1"]["median_ms_excluding_first"]
     )
@@ -128,6 +137,7 @@ def main():
     ).returncode == 0:
         raise SystemExit(f"Close the existing serial terminal on {args.uart} before running")
     expected = clip["expected_decisions_per_mode"]
+    modes = tuple(clip.get("modes", ("C0", "C1")))
     out = root / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     out.mkdir(parents=True)
     fd = open_uart(args.uart)
@@ -156,7 +166,7 @@ def main():
                 )
             seen, stream, pending = set(), [], b""
             deadline = time.monotonic() + 240
-            while time.monotonic() < deadline and seen != {"C0", "C1"}:
+            while time.monotonic() < deadline and seen != set(modes):
                 if launcher is not None and launcher.poll() not in (None, 0):
                     raise RuntimeError("FPGA/application launch failed; see xsdb.log")
                 if not select.select([fd], [], [], 1)[0]:
@@ -170,14 +180,14 @@ def main():
                     stream.append(text)
                     if text.startswith("ERROR,"):
                         raise RuntimeError(text)
-                    passed = re.fullmatch(rf"PASS,(C[01]),{expected} bit-exact replay decisions", text)
-                    if passed:
+                    passed = re.fullmatch(rf"PASS,(C[0-2]),{expected} (?:bit-exact|quantized spectral) replay decisions", text)
+                    if passed and passed[1] in modes:
                         seen.add(passed[1])
                         print(text, flush=True)
                     elif text.startswith("NEUROEDGE"):
                         print(text, flush=True)
                     else:
-                        score = re.fullmatch(r"EEG,(C[01]),(\d+),score_ppm=(\d+),alarm=([01])", text)
+                        score = re.fullmatch(r"EEG,(C[0-2]),(\d+),score_ppm=(\d+),alarm=([01])", text)
                         if score:
                             mode, decision, ppm, alarm = score.groups()
                             t = decision_end_seconds(clip, int(decision))
@@ -185,12 +195,12 @@ def main():
                             print(f"{mode} | recording {int(minutes):02d}:{seconds:06.3f} | "
                                   f"score {int(ppm) / 10000:6.2f}% | "
                                   f"{'ALARM' if alarm == '1' else 'no alarm'}", flush=True)
-            if seen != {"C0", "C1"}:
+            if seen != set(modes):
                 raise TimeoutError(f"Incomplete USB UART replay; see {out}")
             metrics = summarize("\n".join(stream), clip)
             (out / "results.json").write_text(json.dumps(metrics, indent=2) + "\n")
             print("\nAlarm accuracy on this demo clip (all decisions)")
-            for mode in ("C0", "C1"):
+            for mode in modes:
                 data = metrics[mode]
                 alarm = data["alarm_confusion"]
                 correct = alarm["tp"] + alarm["tn"]
@@ -199,7 +209,11 @@ def main():
                       f"({correct}/{data['decisions']})")
                 print(f"{mode} median {data['median_ms_excluding_first']:.1f} ms "
                       f"({data['decisions']} decisions, first excluded from median)")
-            print(f"Measured demo speedup: {metrics['median_speedup']:.2f}x")
+            print(f"C1 speedup vs C0: {metrics['median_speedup']:.2f}x")
+            if "C2" in metrics:
+                print(f"C2 speedup vs C0: {metrics['c2_speedup_vs_c0']:.2f}x")
+                print(f"C2 speedup vs C1: {metrics['c2_speedup_vs_c1']:.2f}x")
+                print(f"C2 alarm agreement with C0: {metrics['C2']['alarm_matches_c0']}/{expected}")
     finally:
         os.close(fd)
         for proc in (launcher, server):
