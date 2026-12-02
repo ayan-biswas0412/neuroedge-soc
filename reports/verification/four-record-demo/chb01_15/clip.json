@@ -1,0 +1,24 @@
+{
+  "record": "chb01_15",
+  "split": "validation",
+  "source_sha256": "00157966600e41bec0754d189d4fb92b020b214cb7e559df1421c6dc29ee8eca",
+  "start_seconds": 1718,
+  "sample_rate_hz": 256,
+  "samples_per_channel": 8192,
+  "expected_decisions_per_mode": 28,
+  "first_decision_samples": 1120,
+  "decision_hop_samples": 256,
+  "modes": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "seizure_intervals_seconds": [
+    [
+      1732,
+      1772
+    ]
+  ],
+  "sha256": "2a587df4209495148e49cbd48ab268c083b2b9d45a67caac06695047d6ef764a"
+}

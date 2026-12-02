@@ -1,0 +1,226 @@
+{
+  "chb01_03": {
+    "split": "train",
+    "run": "chb01_03-20261202-163257-308536",
+    "modes": {
+      "C0": {
+        "median_ms": 1217.79845,
+        "alarm_confusion": {
+          "tp": 16,
+          "tn": 11,
+          "fp": 0,
+          "fn": 1,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 0,
+        "max_host_board_score_difference": 5.017509460136793e-07
+      },
+      "C1": {
+        "median_ms": 760.26617,
+        "alarm_confusion": {
+          "tp": 16,
+          "tn": 11,
+          "fp": 0,
+          "fn": 1,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 209856,
+        "max_host_board_score_difference": 5.017509460136793e-07
+      },
+      "C2": {
+        "median_ms": 676.15075,
+        "alarm_confusion": {
+          "tp": 16,
+          "tn": 11,
+          "fp": 0,
+          "fn": 1,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 266016,
+        "max_host_board_score_difference": 4.5646667479193326e-07
+      },
+      "C3": {
+        "median_ms": 540.64334,
+        "alarm_confusion": {
+          "tp": 16,
+          "tn": 11,
+          "fp": 0,
+          "fn": 1,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 297120,
+        "max_host_board_score_difference": 4.6265792841282405e-07
+      }
+    },
+    "c3_speedup_vs_c0": 2.2524987545393604,
+    "c3_speedup_vs_c2": 1.2506410418373046
+  },
+  "chb01_04": {
+    "split": "train",
+    "run": "chb01_04-20261202-163439-654902",
+    "modes": {
+      "C0": {
+        "median_ms": 1216.94331,
+        "alarm_confusion": {
+          "tp": 17,
+          "tn": 10,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 0,
+        "max_host_board_score_difference": 1.5417716979992946e-05
+      },
+      "C1": {
+        "median_ms": 759.25539,
+        "alarm_confusion": {
+          "tp": 17,
+          "tn": 10,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 209856,
+        "max_host_board_score_difference": 1.5417716979992946e-05
+      },
+      "C2": {
+        "median_ms": 675.22502,
+        "alarm_confusion": {
+          "tp": 17,
+          "tn": 10,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 266016,
+        "max_host_board_score_difference": 2.3948745727642162e-06
+      },
+      "C3": {
+        "median_ms": 539.66009,
+        "alarm_confusion": {
+          "tp": 17,
+          "tn": 10,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 0.9642857142857143
+        },
+        "steady_accelerator_cycles": 297120,
+        "max_host_board_score_difference": 4.3115234371615685e-07
+      }
+    },
+    "c3_speedup_vs_c0": 2.2550181726427097,
+    "c3_speedup_vs_c2": 1.251204290463651
+  },
+  "chb01_15": {
+    "split": "validation",
+    "run": "chb01_15-20261202-163621-834115",
+    "modes": {
+      "C0": {
+        "median_ms": 1219.76974,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 0,
+        "max_host_board_score_difference": 5.027019977579816e-07
+      },
+      "C1": {
+        "median_ms": 761.98283,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 209856,
+        "max_host_board_score_difference": 5.027019977579816e-07
+      },
+      "C2": {
+        "median_ms": 678.1802,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 266016,
+        "max_host_board_score_difference": 4.840891659257593e-07
+      },
+      "C3": {
+        "median_ms": 542.35289,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 297120,
+        "max_host_board_score_difference": 1.2474250793426123e-06
+      }
+    },
+    "c3_speedup_vs_c0": 2.2490333553860107,
+    "c3_speedup_vs_c2": 1.2504408338268467
+  },
+  "chb01_26": {
+    "split": "test",
+    "run": "chb01_26-20261202-163804-343765",
+    "modes": {
+      "C0": {
+        "median_ms": 1217.96043,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 0,
+        "max_host_board_score_difference": 5.108909606477141e-07
+      },
+      "C1": {
+        "median_ms": 760.40456,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 209856,
+        "max_host_board_score_difference": 5.108909606477141e-07
+      },
+      "C2": {
+        "median_ms": 676.53045,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 266016,
+        "max_host_board_score_difference": 4.916229248141946e-07
+      },
+      "C3": {
+        "median_ms": 540.76659,
+        "alarm_confusion": {
+          "tp": 15,
+          "tn": 11,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9285714285714286
+        },
+        "steady_accelerator_cycles": 297120,
+        "max_host_board_score_difference": 5.11390686019908e-07
+      }
+    },
+    "c3_speedup_vs_c0": 2.2522849090954384,
+    "c3_speedup_vs_c2": 1.251058150615407
+  }
+}
