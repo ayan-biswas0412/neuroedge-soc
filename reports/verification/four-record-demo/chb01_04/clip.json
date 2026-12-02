@@ -1,0 +1,24 @@
+{
+  "record": "chb01_04",
+  "split": "train",
+  "source_sha256": "d91d190b2362697fe2cdef922a593baabadcb12fde437bd8d50c01b084ca9030",
+  "start_seconds": 1453,
+  "sample_rate_hz": 256,
+  "samples_per_channel": 8192,
+  "expected_decisions_per_mode": 28,
+  "first_decision_samples": 1120,
+  "decision_hop_samples": 256,
+  "modes": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "seizure_intervals_seconds": [
+    [
+      1467,
+      1494
+    ]
+  ],
+  "sha256": "f7f4b57b813e6505db20d6a3151ca8c6aebbe83dfb84310e3383937403d31dc9"
+}
