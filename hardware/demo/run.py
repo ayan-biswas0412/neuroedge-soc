@@ -1,0 +1,184 @@
+"""Run and validate the NeuroEdge demonstration over the board's USB UART."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import select
+import shutil
+import socket
+import statistics
+import subprocess
+import termios
+import time
+import tty
+from datetime import datetime
+
+BASE = "/package/eda/xilinx"
+
+
+def open_uart(device):
+    fd = os.open(device, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+    try:
+        tty.setraw(fd)
+        attr = termios.tcgetattr(fd)
+        attr[2] &= ~(termios.CSIZE | termios.PARENB | termios.CSTOPB | termios.CRTSCTS)
+        attr[2] |= termios.CS8 | termios.CLOCAL | termios.CREAD
+        attr[4] = attr[5] = termios.B115200
+        termios.tcsetattr(fd, termios.TCSANOW, attr)
+        termios.tcflush(fd, termios.TCIFLUSH)
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def hardware_server_ready():
+    try:
+        with socket.create_connection(("127.0.0.1", 3121), timeout=0.5):
+            return True
+    except OSError:
+        return False
+
+
+def summarize(text, expected):
+    lines = text.splitlines()
+    timing = list(csv.DictReader(
+        line for line in lines if line.startswith(("config,", "C0,", "C1,"))
+    ))
+    metrics = {}
+    for mode in ("C0", "C1"):
+        rows = [row for row in timing if row["config"] == mode]
+        if [int(row["decision"]) for row in rows] != list(range(expected)):
+            raise ValueError(f"Incomplete {mode} timing data")
+        for row in rows:
+            parts = ("transfer_cycles", "mac_cycles", "readback_cycles", "other_cycles")
+            if (row["match"] != "1" or row["source"] != "board"
+                    or int(row["clock_hz"]) != 100_000_000
+                    or sum(int(row[key]) for key in parts) != int(row["total_cycles"])):
+                raise ValueError(f"Invalid {mode} timing row: {row}")
+        steady = rows[1:]
+        scores = [
+            re.fullmatch(rf"EEG,{mode},(\d+),score_ppm=(\d+),alarm=([01])", line)
+            for line in lines if line.startswith(f"EEG,{mode},")
+        ]
+        if any(match is None for match in scores) or [
+            int(match[1]) for match in scores
+        ] != list(range(expected)):
+            raise ValueError(f"Incomplete {mode} detector output")
+        metrics[mode] = {
+            "decisions": len(rows),
+            "median_ms_excluding_first": statistics.median(
+                int(row["total_cycles"]) / 100_000 for row in steady
+            ),
+            "median_mac_ms": statistics.median(
+                int(row["mac_cycles"]) / 100_000 for row in steady
+            ),
+            "alarm_decisions": [int(match[1]) for match in scores if match[3] == "1"],
+            "scores_and_alarms": [(int(match[2]), int(match[3])) for match in scores],
+        }
+    if metrics["C0"]["scores_and_alarms"] != metrics["C1"]["scores_and_alarms"]:
+        raise ValueError("C0/C1 serial detector output differs")
+    if not metrics["C1"]["alarm_decisions"]:
+        raise ValueError("Demo clip produced no alarm")
+    for mode in metrics:
+        metrics[mode].pop("scores_and_alarms")
+    metrics["median_speedup"] = (
+        metrics["C0"]["median_ms_excluding_first"] / metrics["C1"]["median_ms_excluding_first"]
+    )
+    return metrics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--uart", default="/dev/ttyUSB1")
+    parser.add_argument("--listen-only", action="store_true",
+                        help="Capture UART while you launch from Vitis Unified")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    clip = json.loads((root / "clip.json").read_text())
+    if hashlib.sha256((root / "demo-replay.bin").read_bytes()).hexdigest() != clip["sha256"]:
+        raise ValueError("Replay clip checksum mismatch")
+    if shutil.which("fuser") and subprocess.run(
+        ["fuser", args.uart], capture_output=True
+    ).returncode == 0:
+        raise SystemExit(f"Close the existing serial terminal on {args.uart} before running")
+    expected = clip["expected_decisions_per_mode"]
+    out = root / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    out.mkdir(parents=True)
+    fd = open_uart(args.uart)
+    server = launcher = None
+    print(f"Capturing {args.uart} at 115200 baud. Logs: {out}", flush=True)
+    try:
+        with (out / "xsdb.log").open("wb") as xslog, (out / "uart.log").open("wb") as raw:
+            if not args.listen_only:
+                if not hardware_server_ready():
+                    with (out / "hw_server.log").open("wb") as serverlog:
+                        server = subprocess.Popen(
+                            [f"{BASE}/Vivado/2023.2/bin/hw_server", "-s", "tcp:127.0.0.1:3121"],
+                            stdout=serverlog, stderr=subprocess.STDOUT,
+                        )
+                    for _ in range(20):
+                        if hardware_server_ready():
+                            break
+                        if server.poll() is not None:
+                            raise RuntimeError("Hardware server exited; see hw_server.log")
+                        time.sleep(0.25)
+                    else:
+                        raise RuntimeError("Hardware server did not open port 3121")
+                launcher = subprocess.Popen(
+                    [f"{BASE}/Vitis/2023.2/bin/xsdb", str(root / "launch.tcl"), str(root)],
+                    stdout=xslog, stderr=subprocess.STDOUT,
+                )
+            seen, stream, pending = set(), [], b""
+            deadline = time.monotonic() + 240
+            while time.monotonic() < deadline and seen != {"C0", "C1"}:
+                if launcher is not None and launcher.poll() not in (None, 0):
+                    raise RuntimeError("FPGA/application launch failed; see xsdb.log")
+                if not select.select([fd], [], [], 1)[0]:
+                    continue
+                chunk = os.read(fd, 4096)
+                raw.write(chunk)
+                pending += chunk
+                while b"\n" in pending:
+                    line, pending = pending.split(b"\n", 1)
+                    text = line.rstrip(b"\r").decode("ascii", errors="replace")
+                    stream.append(text)
+                    if text.startswith("ERROR,"):
+                        raise RuntimeError(text)
+                    passed = re.fullmatch(rf"PASS,(C[01]),{expected} bit-exact replay decisions", text)
+                    if passed:
+                        seen.add(passed[1])
+                        print(text, flush=True)
+                    elif text.startswith("NEUROEDGE"):
+                        print(text, flush=True)
+                    else:
+                        score = re.fullmatch(r"EEG,(C[01]),(\d+),score_ppm=(\d+),alarm=([01])", text)
+                        if score:
+                            mode, decision, ppm, alarm = score.groups()
+                            t = clip["start_seconds"] + 4.375 + int(decision)
+                            minutes, seconds = divmod(t, 60)
+                            print(f"{mode} | recording {int(minutes):02d}:{seconds:06.3f} | "
+                                  f"score {int(ppm) / 10000:6.2f}% | "
+                                  f"{'ALARM' if alarm == '1' else 'no alarm'}", flush=True)
+            if seen != {"C0", "C1"}:
+                raise TimeoutError(f"Incomplete USB UART replay; see {out}")
+            metrics = summarize("\n".join(stream), expected)
+            (out / "results.json").write_text(json.dumps(metrics, indent=2) + "\n")
+            for mode in ("C0", "C1"):
+                data = metrics[mode]
+                print(f"{mode} median {data['median_ms_excluding_first']:.1f} ms "
+                      f"({data['decisions']} decisions, first excluded from median)")
+            print(f"Measured demo speedup: {metrics['median_speedup']:.2f}x")
+    finally:
+        os.close(fd)
+        for proc in (launcher, server):
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+                proc.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    main()

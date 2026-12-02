@@ -1,0 +1,9 @@
+{
+  "record": "chb01_26",
+  "start_seconds": 1848,
+  "sample_rate_hz": 256,
+  "samples_per_channel": 8192,
+  "expected_decisions_per_mode": 28,
+  "annotation_onset_seconds": 1862,
+  "sha256": "11530265544ad15c0da83bab0350679b9dbd633c28c4f020e7e18a38ac49aaa7"
+}
