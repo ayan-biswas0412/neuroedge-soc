@@ -109,8 +109,6 @@ def summarize(text, clip):
             metrics[mode]["median_mac_ms"] = metrics[mode]["median_accelerator_ms"]
     if metrics["C0"]["scores_and_alarms"] != metrics["C1"]["scores_and_alarms"]:
         raise ValueError("C0/C1 serial detector output differs")
-    if not metrics["C1"]["alarm_decisions"]:
-        raise ValueError("Demo clip produced no alarm")
     for mode in metrics:
         metrics[mode].pop("scores_and_alarms")
     for mode, predecessor in zip(modes[2:], modes[1:]):
@@ -127,13 +125,36 @@ def summarize(text, clip):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    root = Path(__file__).resolve().parent
+    records = sorted(p.parent.name for p in (root / "records").glob("*/clip.json"))
+    parser.add_argument("--record", choices=records or None,
+                        help="EEG recording ID (default chb01_26 in a four-record bundle)")
+    parser.add_argument("--list-records", action="store_true",
+                        help="List the recordings and their training roles")
     parser.add_argument("--uart", default="/dev/ttyUSB1")
     parser.add_argument("--listen-only", action="store_true",
                         help="Capture UART while you launch from Vitis Unified")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
-    clip = json.loads((root / "clip.json").read_text())
-    if hashlib.sha256((root / "demo-replay.bin").read_bytes()).hexdigest() != clip["sha256"]:
+    if args.list_records:
+        for record in records:
+            info = json.loads((root / "records" / record / "clip.json").read_text())
+            print(f"{record}  {info['split']}  clip starts at {info['start_seconds']} s")
+        if not records:
+            print("Single-record bundle; see clip.json")
+        return
+    if args.record and not records:
+        parser.error("This single-record bundle has no selectable recordings")
+    selected = (args.record or "chb01_26") if records else None
+    if selected is not None and selected not in records:
+        parser.error("Specify --record from the list shown by --list-records")
+    clip_dir = root / "records" / selected if selected else root
+    clip = json.loads((clip_dir / "clip.json").read_text())
+    replay = clip_dir / "demo-replay.bin"
+    payload = replay.read_bytes()
+    if selected and (clip["record"] != selected or clip["samples_per_channel"] != 8192
+                     or len(payload) != 8192 * 18 * 2 or clip["modes"] != ["C0", "C1", "C2", "C3"]):
+        raise ValueError(f"Incompatible four-mode replay metadata for {selected}")
+    if hashlib.sha256(payload).hexdigest() != clip["sha256"]:
         raise ValueError("Replay clip checksum mismatch")
     if shutil.which("fuser") and subprocess.run(
         ["fuser", args.uart], capture_output=True
@@ -141,8 +162,14 @@ def main():
         raise SystemExit(f"Close the existing serial terminal on {args.uart} before running")
     expected = clip["expected_decisions_per_mode"]
     modes = tuple(clip.get("modes", ("C0", "C1")))
-    out = root / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    prefix = f"{selected}-" if selected else ""
+    out = root / "runs" / (prefix + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
     out.mkdir(parents=True)
+    (out / "clip.json").write_text(json.dumps(clip, indent=2) + "\n")
+    print(f"Recording {clip['record']} | clip starts at {clip['start_seconds']} s"
+          + (f" | model split: {clip['split']}" if "split" in clip else ""), flush=True)
+    if args.listen_only:
+        print(f"Load {replay} at 0x81000000 before resuming in Vitis.", flush=True)
     fd = open_uart(args.uart)
     server = launcher = None
     print(f"Capturing {args.uart} at 115200 baud. Logs: {out}", flush=True)
@@ -164,7 +191,7 @@ def main():
                     else:
                         raise RuntimeError("Hardware server did not open port 3121")
                 launcher = subprocess.Popen(
-                    [f"{BASE}/Vitis/2023.2/bin/xsdb", str(root / "launch.tcl"), str(root)],
+                    [f"{BASE}/Vitis/2023.2/bin/xsdb", str(root / "launch.tcl"), str(root), str(replay)],
                     stdout=xslog, stderr=subprocess.STDOUT,
                 )
             seen, stream, pending = set(), [], b""
@@ -201,6 +228,8 @@ def main():
             if seen != set(modes):
                 raise TimeoutError(f"Incomplete USB UART replay; see {out}")
             metrics = summarize("\n".join(stream), clip)
+            metrics["record"] = clip["record"]
+            metrics["clip_start_seconds"] = clip["start_seconds"]
             (out / "results.json").write_text(json.dumps(metrics, indent=2) + "\n")
             print("\nAlarm accuracy on this demo clip (all decisions)")
             for mode in modes:

@@ -29,6 +29,37 @@ If using the Vitis Unified debugger instead, run the same command with
 launch configuration. Stop at `main`, load `demo-replay.bin` at `0x81000000`
 in the Vitis XSDB Console using `dow -data`, and resume.
 
+## Select among four EEG recordings
+
+On `ee217lnx11`, close any open UART terminal and Vitis debug session, then run:
+
+```bash
+cd /home/ecegrid/a/695r26/neuroedge-four-record-demo/demo
+python3 run.py --list-records
+python3 run.py --uart /dev/ttyUSB1 --record chb01_26
+```
+
+| Record | Model split | Original recording slice |
+|---|---|---|
+| `chb01_03` | Training | 49:42–50:14 |
+| `chb01_04` | Training | 24:13–24:45 |
+| `chb01_15` | Validation | 28:38–29:10 |
+| `chb01_26` | Held-out test | 30:48–31:20 |
+
+Replace the value after `--record` to run another clip. Each selection loads
+one 32-second excerpt and its matching annotation. All four modes run on the
+same FPGA and firmware for **that one selected recording**, and the console
+shows scores, alarms, TP/TN/FP/FN, accuracy, median latency and speedup.
+Each run has separate UART, metadata and result files under `runs/`. Only
+`chb01_26` is held out from model training and selection.
+
+With `--listen-only`, Vitis still needs to load the selected file printed by
+the runner at `0x81000000`. To regenerate the four clips from the frozen EDFs,
+run `python3 -m scripts.prepare_demo_records --output /path/to/demo` in the
+source checkout with the EEG Python dependencies installed. The Linux demo
+uses the resulting binaries and the original four-mode ELF (8,192 samples
+per channel); runtime does not need EDF files or Python EEG libraries.
+
 ## Four-mode C3 demo
 
 Run on `ee217lnx11` with the same board and UART:
