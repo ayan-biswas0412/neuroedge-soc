@@ -32,8 +32,10 @@ in the Vitis XSDB Console using `dow -data`, and resume.
 1. Explain that the recording starts at 30:48 and its annotated seizure starts
    at 31:02. The displayed time is recording time. The clip runs from DDR.
 2. Show a pre-event score and the alarm as it appears during inference.
-3. Show the C0 and C1 pass lines and the measured median timing. Medians exclude
-   the first decision, while the agreement check includes all 28.
+3. Show the C0/C1 pass lines and each mode's TP, TN, FP, FN, alarm accuracy,
+   and median latency. Accuracy uses all 28 smoothed alarm decisions and the
+   CHB-MIT annotation. A one-second decision interval is positive if at least
+   half of it overlaps the seizure. Timing medians exclude the first decision.
 4. Explain that the accelerator computes the CNN dot products. MicroBlaze
    still runs the EEG front end and other classifier and alarm operations.
 

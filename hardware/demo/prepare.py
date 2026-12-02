@@ -36,7 +36,9 @@ def main():
         "sample_rate_hz": SAMPLE_RATE,
         "samples_per_channel": SAMPLES,
         "expected_decisions_per_mode": 28,
-        "annotation_onset_seconds": 1862,
+        "first_decision_samples": 1120,
+        "decision_hop_samples": 256,
+        "seizure_intervals_seconds": [[1862, 1963]],
         "sha256": hashlib.sha256(clip).hexdigest(),
     }, indent=2) + "\n")
 
