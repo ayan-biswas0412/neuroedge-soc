@@ -1,0 +1,36 @@
+NeuroEdge Web Dashboard v2 verification
+2026-12-02
+
+Local checks
+------------
+9 unittest cases passed, including the mock runner, rejection of a wrong
+bitstream hash, SSH command construction, invalid UART acceptance cases,
+and suppression of accuracy in unlabeled custom-run logs and API downloads.
+Python compileall, Node.js app.js syntax, and Bash script syntax passed.
+
+Offline EDF conversion reproduced all four approved replay clips byte for
+byte (chb01_03, chb01_04, chb01_15, chb01_26). Duplicate T8-P8 labels were
+resolved by using the first occurrence's explicit EDF channel index, matching
+the training loader. An EDF upload was not replayed end to end.
+
+Live Mac-to-lab verification
+---------------------------
+SSH preflight and the dashboard HTTP inspect request passed through the
+Purdue jump host. The API saw four built-in records, UART read/write access,
+and the expected C3 project bitstream. The dashboard API ran held-out
+chb01_26 on the FPGA and accepted all 28 UART decisions in each mode.
+The four modes returned identical window-level confusion counts.
+
+Mode  Median ms   Speedup vs C0   TP  TN  FP  FN  Accuracy
+C0    1217.957    1.00x           15  11   0   2    92.86%
+C1     760.377    1.60x           15  11   0   2    92.86%
+C2     676.507    1.80x           15  11   0   2    92.86%
+C3     540.771    2.25x           15  11   0   2    92.86%
+
+A custom BIN replay completed all four modes on the board in an isolated
+staging folder. The API identified the input as custom and treated its
+annotations as unknown. The additional artifact and terminal-log filtering
+for unlabeled runs was checked with the local integration fixture.
+
+Live checks used the HTTP API. Browser interaction was not exercised.
+No per-user config, uploaded recordings, or run logs are tracked.

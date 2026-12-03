@@ -1,0 +1,12 @@
+{
+  "ssh_host": "YOUR_PURDUE_USERNAME@ee217lnx11.ecn.purdue.edu",
+  "jump_host": "YOUR_PURDUE_USERNAME@ececomp4.ecn.purdue.edu",
+  "demo_dir": "/home/ecegrid/a/YOUR_PURDUE_USERNAME/neuroedge-four-record-demo/demo",
+  "vivado_dir": "/home/ecegrid/a/YOUR_PURDUE_USERNAME/neuroedge-c3-bram/build/fpga-c1/vivado",
+  "uart": "/dev/ttyUSB1",
+  "local_mode": false,
+  "expected_bit_sha256": "6d019641c69bd250e722afbc9862d5a1c1748db3fe0f88bac614bc4d6c14c5f6",
+  "expected_elf_sha256": "8cc7724f1642b080381f02a3e4e152d7e7025739c65b40317eb87b5db95b19a4",
+  "timeout_seconds": 900,
+  "identity_file": "~/.ssh/id_ed25519"
+}
