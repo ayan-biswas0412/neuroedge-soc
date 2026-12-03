@@ -12,6 +12,12 @@ The [intermediate-stage report](reports/intermediate/report.md) collects the fre
 C0/C1 acceptance campaign and clean vendor-build evidence. Follow the
 [intermediate workflow](docs/intermediate-milestone.md) to reproduce it.
 
+## Four-record FPGA demo
+
+Download the [four-record C0–C3 demo](https://github.com/ayan-biswas0412/neuroedge-soc/releases/tag/four-record-demo-v1)
+or use the [web dashboard](web/dashboard/README.md) to run it on the lab FPGA
+over SSH and inspect UART results and latency.
+
 ## FPGA hardware/software bring-up
 
 [Partition and verification notebook](notebooks/FPGA_C1_Partition_and_Verification.ipynb)
