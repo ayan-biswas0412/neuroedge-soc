@@ -2,7 +2,7 @@
 
 **ECE 695R final project · Ayan Biswas and Sarthak Antal**
 
-[Final submission and demo instructions](submission/README.md) · [IEEE report](submission/final-report.pdf) · [Presentation](submission/presentation.pdf)
+[Final submission and demo instructions](submission/README.md) · [IEEE report](report/output/NeuroEdge_SoC_Final_Report.pdf) · [Presentation](submission/presentation.pdf)
 
 NeuroEdge runs an 18-channel EEG seizure alarm on the RealDigital Urbana Spartan-7.
 Four hardware/software partitions were tested on the same board. On the held-out excerpt,

@@ -1,0 +1,14 @@
+test_remote_adapter_local_fixture (test_integration.Integration.test_remote_adapter_local_fixture) ... ok
+test_complete (test_metrics.Metrics.test_complete) ... ok
+test_duplicate (test_metrics.Metrics.test_duplicate) ... ok
+test_failed (test_metrics.Metrics.test_failed) ... ok
+test_no_labels (test_metrics.Metrics.test_no_labels) ... ok
+test_source (test_metrics.Metrics.test_source) ... ok
+test_both_legs_and_strict_checking (test_ssh.SSHTests.test_both_legs_and_strict_checking) ... ok
+test_error_guidance (test_ssh.SSHTests.test_error_guidance) ... ok
+test_missing_key (test_ssh.SSHTests.test_missing_key) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.882s
+
+OK

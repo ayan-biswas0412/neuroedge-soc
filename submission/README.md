@@ -1,6 +1,6 @@
 # ECE 695R final submission
 
-Ayan Biswas and Sarthak Antal implemented four EEG inference partitions on a RealDigital Urbana XC7S50. Start with the [two-page IEEE report](final-report.pdf) and [presentation](presentation.pdf). The report includes the AI-use justification. Its [LaTeX source](report.tex) builds with IEEEtran and TikZ.
+Ayan Biswas and Sarthak Antal implemented four EEG inference partitions on a RealDigital Urbana XC7S50. Start with the [final IEEE report](../report/output/NeuroEdge_SoC_Final_Report.pdf) and [presentation](presentation.pdf). The report includes the AI-use justification. Its [Overleaf project](../report/output/NeuroEdge_SoC_Overleaf.zip) builds with IEEEtran and TikZ.
 
 ## Run the live demo
 
