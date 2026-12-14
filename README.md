@@ -1,5 +1,7 @@
 # NeuroEdge SoC
 
+[Research paper](report/output/NeuroEdge_Research_Paper.pdf) · [Overleaf source](report/output/NeuroEdge_Overleaf.zip) · [Architecture figures and reproduction instructions](report/README.md)
+
 **ECE 695R final project · Ayan Biswas and Sarthak Antal**
 
 [Final submission and demo instructions](submission/README.md) · [IEEE report](report/output/NeuroEdge_SoC_Final_Report.pdf) · [Presentation](submission/presentation.pdf)
