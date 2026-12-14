@@ -1,8 +1,12 @@
 # NeuroEdge SoC
 
-An initial, executable foundation for the supplied NeuroEdge-SoC proposal:
-18-channel EEG -> spectral front-end -> compact SE-CNN -> seizure alarm,
-with a shared convolution engine and MicroBlaze on an Urbana FPGA.
+**ECE 695R final project · Ayan Biswas and Sarthak Antal**
+
+[Final submission and demo instructions](submission/README.md) · [IEEE report](submission/final-report.pdf) · [Presentation](submission/presentation.pdf)
+
+NeuroEdge runs an 18-channel EEG seizure alarm on the RealDigital Urbana Spartan-7.
+Four hardware/software partitions were tested on the same board. On the held-out excerpt,
+median latency improved from 1,218.0 ms (C0) to 540.8 ms (C3), with identical alarm decisions.
 
 **New engineers:** Start with the [engineering onboarding guide](docs/engineer-onboarding.md).
 It covers the signal chain, source layout, Python/C/RTL interfaces, reproducible checks,

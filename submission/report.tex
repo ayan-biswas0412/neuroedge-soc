@@ -1,0 +1,54 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{tikz}
+\title{NeuroEdge: FPGA Acceleration of an EEG Seizure Alarm on Spartan-7}
+\author{\IEEEauthorblockN{Ayan Biswas and Sarthak Antal}\IEEEauthorblockA{ECE 695R, Purdue University}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare four partitions of an 18-channel EEG inference pipeline on a RealDigital Urbana board. On the held-out 32-second excerpt, median processing time per one-second decision fell from 1218.0 to 540.8 ms. All four partitions agreed on the 28 alarms. Four recordings tested the replay interface and arithmetic across 448 board decisions.
+\end{abstract}
+\section{Workload and partition boundary}
+The processor advances a sample history, filters incoming EEG, forms spectral features, runs a compact convolutional classifier and smooths its output into alarms. The deterministic C runtime provides a native reference and a MicroBlaze software baseline (C0). A 100 MHz counter measures elapsed cycles on the board. C1 moves convolution dot products to a shared engine. C2 additionally schedules quantized real and imaginary DFT dot products on the same lanes. C3 keeps DFT coefficients on chip and computes power and logarithms before readback.
+
+Amdahl's law gives a lower bound on how much baseline work a successful partition must affect. With speedup $S$, even an infinitely fast replacement requires a fraction $f\geq1-1/S$. C1's measured latency implies at least 37.6\% of baseline time affected, rising to 55.6\% for C3. These are retrospective bounds; the UART counters do not independently isolate baseline memory stalls.
+\section{Datapath and communication}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,font=\footnotesize},>=stealth]
+\node (cpu) at (0,0) {MicroBlaze\\control and post-ops};
+\node (bus) at (3,0) {AXI interconnect};
+\node (ddr) at (0,-1.2) {MIG / DDR\\EEG replay};
+\node (uart) at (3,-1.2) {UARTLite\\scores and cycles};
+\node (sce) at (3,1.2) {AXI4-Lite SCE\\16 MAC lanes, local RAM};
+\draw[<->] (cpu)--(bus);\draw[<->] (bus)--(sce);\draw[->] (bus)--(uart);\draw[<->] (bus)--(ddr);
+\end{tikzpicture}
+\end{center}
+The MicroBlaze issues programmed I/O writes, starts the engine, polls completion and reads results. The deployed core is SystemVerilog. The repository also preserves an HLS C++ dot-product prototype. Each C3 DFT group uses 130 pipelined MAC cycles followed by 72 cycles to produce eight Q12 log-power bins. Three coefficient banks retain 6144 signed 16-bit values across decisions. Reusing each 128-sample channel block across the three groups reduces spectral sample writes per frame from 6912 to 2304 and result reads from 1728 to 432. DMA and asynchronous CPU/accelerator overlap remain future work.
+\section{Measured design space}
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}
+Mode & Median ms & Transfer ms & Readback ms & Busy cycles\\\hline
+C0 &1218.0&0&0&0\\
+C1 &760.4&125.63&22.09&209856\\
+C2 &676.5&187.07&29.74&266016\\
+C3 &540.8&137.83&24.82&297120
+\end{tabular}
+\end{center}
+Totals use the held-out four-record replay; component medians come from the separately archived C3 verification run on the same excerpt. The first decision is excluded from latency statistics. CPU orchestration, transfer and readback are included in elapsed time. C3 spends more cycles inside the accelerator than C2 while completing the decision sooner. Its 541 ms median fits the one-second hop; the C0 median exceeds it.
+
+\begin{center}
+\begin{tikzpicture}[x=.004cm,y=.46cm]
+\foreach \m/\v/\h in {C0/1218/3,C1/760/2,C2/677/1,C3/541/0}{
+\fill[blue!55] (0,\h) rectangle (\v,\h+.48);
+\node[left] at (0,\h+.24){\scriptsize\m};
+\node[right] at (\v,\h+.24){\scriptsize\v};}
+\node[below] at (600,-.15){\footnotesize Median decision latency (ms)};
+\end{tikzpicture}
+\end{center}
+All modes execute on one routed image, so the mode sweep holds physical area fixed. A separate C3 synthesis experiment traded eight more BRAM tiles for 3514 fewer core LUTs (5758 to 2244) by registering RAM reads. The final core uses 17 BRAM tiles and 18 DSPs. Separate routed latency measurements for those two RAM mappings are unavailable.
+\section{Implementation and verification}
+The routed XC7S50 design uses 16668 LUTs, 17695 registers, 36 BRAM tiles and 24 DSPs. Vivado 2023.2 reports worst setup, hold and pulse-width slack of +0.194, +0.019 and +0.187 ns with zero failing endpoints. Routed total on-chip power is 1.098 W (1.020 dynamic, 0.078 static). Using this common low-confidence estimate gives 1.337, 0.835, 0.743 and 0.594 J per median C0--C3 decision respectively. Mode-specific switching traces and USB power measurements were unavailable.
+
+Simulation covered 85 MAC cases and 96 resident spectral outputs. Four annotated CHB-MIT excerpts from patient chb01 exercised all modes over JTAG and USB UART. C1 matched C0 logits and alarms; C2 and C3 matched the smoothed alarms. Native C independently checked the board results. On held-out chb01\_26 all modes produced 15 true positives, 11 true negatives, zero false positives and two false negatives (92.86\% window accuracy). Clip selection near seizure onset and evaluation on one patient limit generalization. The short replay does not establish long-duration throughput.
+\section{Reproduction and AI use}
+The submission includes Vivado Tcl, Vitis firmware sources, the XSA with embedded bitstream, the tested ELF, UART logs, and a local dashboard that runs the same remote replay. The repository submission guide maps each result to its evidence. AI assistance supported implementation, test generation, documentation and artifact assembly to accelerate iteration across software and hardware. Native C comparisons, recorded UART output, RTL tests and vendor reports provide independently inspectable checks on generated claims.
+\end{document}
