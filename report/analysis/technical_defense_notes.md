@@ -1,0 +1,6 @@
+- Why reuse the CNN MAC? A real or imaginary DFT projection uses the same sample-times-coefficient reduction as a convolution output. Sixteen lanes give eight complex outputs per command.
+- Why can more busy cycles reduce latency? C3 moves power/log off the CPU, retains coefficients and returns fewer words. Compare C2/C3 transfer, readback, busy and residual columns in the CSV.
+- Which rate is real? The input advances one decision per second. Reciprocal latency is a processing capacity estimate. Acquisition history, alarm gating and polling contribute different delays.
+- Why is power identical? One vectorless routed power estimate feeds every energy calculation. Separate activity files or a board meter would distinguish modes.
+- Why is LUT utilization different by one? The placement report and final implementation record reflect different design stages. Only the final count is used on the DSE plot.
+- Which evidence establishes equivalence? UART markers plus host comparison; C1 logits/alarms match C0, C2/C3 compare alarms. The held-out confusion counts answer a separate question about annotation agreement.

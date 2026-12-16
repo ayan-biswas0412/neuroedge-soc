@@ -1,0 +1,1 @@
+Ayan and Sarthak should approve the final title, equal-contribution footnote and AI-use description before submission. Confirm that the stated disclosure covers any team AI use outside the available development history.

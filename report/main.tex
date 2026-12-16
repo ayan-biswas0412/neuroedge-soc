@@ -1,0 +1,131 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,graphicx,tikz,url}
+\usetikzlibrary{positioning,arrows.meta}
+\title{NeuroEdge: Sharing a Convolution Engine Across Spectral Analysis and EEG Seizure Inference on Spartan-7}
+\author{\IEEEauthorblockN{Ayan Biswas and Sarthak Antal\thanks{Ayan Biswas and Sarthak Antal contributed equally to this work.}}
+\IEEEauthorblockA{Elmore Family School of Electrical and Computer Engineering, Purdue University, West Lafayette, Indiana, USA\\ECE 695R --- System-on-Chip Design, Fall 2026}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A seizure alarm with a one-second decision hop presents two distinct deadlines: computing the next output and accumulating enough signal history to make it meaningful. We study the first on a RealDigital Urbana XC7S50 by replaying identical EEG excerpts through four hardware/software partitions. The software baseline takes 1218.0 ms per steady decision on the held-out excerpt. Offloading convolution reduces the median to 760.4 ms. Reusing the same 16-lane engine for spectral projections, retaining coefficients in local RAM and returning log power reduces it to 540.8 ms. All four modes produce identical smoothed alarms across four excerpts. The final core spends only 2.97 ms busy per steady decision. Moving operands through programmed I/O and executing the remaining software dominate system latency.\end{abstract}
+\section{Introduction}
+An FFT, a convolutional layer and a threshold each admit a hardware implementation, but their execution frequencies, data formats and interfaces differ. Moving a stage across the CPU boundary can accelerate its arithmetic and simultaneously increase the number of words crossing the bus. NeuroEdge exposes that trade-off directly: the same board image runs a CPU baseline and three progressively wider accelerator partitions. With a fixed clock and common firmware, a difference in latency can be attributed to the execution path without comparing dissimilar implementations of the surrounding SoC.
+
+The application converts 18 bipolar EEG channels into a spectrogram-like tensor, applies a compact squeeze-and-excitation CNN and emits a smoothed alarm. We ask three questions. Does convolution offload bring the median below the one-second hop? Can the same signed multiplier lanes also compute frequency projections? Once they do, does retaining coefficients and reducing results on chip save enough communication to justify additional RAM? The clinical dataset supplies replay inputs; the engineering endpoint is repeatable execution and agreement with the software reference. Window-level alarms on selected excerpts do not establish patient-level detection performance.
+
+\section{Workload and baseline}
+The four excerpts from CHB-MIT patient chb01 span 32 s apiece at 256 Hz \cite{chb}. The staged input format is time-major signed 16-bit samples, 18 per time step, or 294,912 bytes per excerpt. The CPU pushes each sample through three second-order sections per channel. A ring retains 128 filtered samples. Every 32 samples a frame advances; each channel produces 24 spectral bins. The reference computes the real and imaginary projections as explicit 128-term dot products. It floors power before taking its logarithm and stores the results in a sliding 32-frame history \cite{runtime}.
+
+The first feature tensor becomes available after $128+31\times32=1120$ samples (4.375 s). Subsequent tensors advance by eight frames or 256 samples. Thus a 32 s clip produces 28 outputs, including the initial decision. Each tensor contains $18\times24\times32=13{,}824$ features. The inference routine quantizes operands, forms convolution windows with zero padding at boundaries, invokes dot products, and applies the remaining classifier operations. A sigmoid of the difference between logits gives the seizure score. An initial ten-second scoring gate and a three-of-five threshold vote govern the alarm. History formation, voting and decision execution time refer to different intervals.
+
+Eight steady frames require $8\times18\times48\times128=884{,}736$ real projection multiply-accumulates per decision before CNN work. C0 evaluates these projections in floating point and provides software dot products to the CNN. The host replay and on-board C0 provide two checks: recompiling the reference exposes platform-dependent differences; executing C0 on the FPGA board supplies the timing denominator. The board measures whole decision cycles, but its C0 residual combines filtering, feature generation, CNN evaluation and memory access. It cannot identify an isolated cache stall or reproduce a function-level hotspot percentage.
+
+\section{SoC and memory organization}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw,rounded corners,align=center,minimum height=7mm},>=Stealth]
+\node[box](cpu){MicroBlaze + FPU};
+\node[box,right=5mm of cpu](bus){AXI SmartConnect};
+\node[box,below=7mm of cpu](lmb){Local BRAM / LMB};
+\node[box,above=7mm of cpu](ddr){MIG / DDR\\EEG at 0x81000000};
+\node[box,above=7mm of bus](sce){SCE / AXI4-Lite\\0x44A00000};
+\node[box,below=7mm of bus](uart){UARTLite / USB};
+\draw[<->](cpu)--(bus);\draw[<->](cpu)--(lmb);\draw[<->](bus)--(sce);\draw[<->](bus)--(ddr);\draw[->](bus)--(uart);
+\end{tikzpicture}
+\caption{Logical data and control paths. JTAG loads the image and replay before execution. The UART carries telemetry.}\label{fig:soc}\end{figure}
+The Tcl build imports the Urbana DDR design and adds the SCE on master interface M02 of the SmartConnect (Fig.~\ref{fig:soc}). The instantiated CPU is classic MicroBlaze with floating-point support. The address decoder reserves 64 KiB from 0x44A00000 for the core. The instruction and data cache ranges cover DDR addresses 0x80000000--0x87FFFFFF, keeping MMIO accesses outside that range. The SCE receives the 100 MHz peripheral clock and the synchronized active-low peripheral reset. The MIG supplies the DDR interface; accelerator commands, operands and results all use the CPU's AXI4-Lite path \cite{build}.
+
+Programmed I/O keeps bring-up observable. The driver can write one coefficient, read status and compare an accumulator without configuring a descriptor ring or an interrupt controller. This choice also serializes operations. The CPU stages windows and coefficients, issues a command, polls completion with a bounded timeout and reads results before issuing dependent work. The register interface allows independent AXI write-address and write-data handshakes. Randomized stalls and reset tests exercise the interface before replay on the board. Local RAM increases reuse within an invocation and across invocations; it does not provide a second CPU transfer channel. There is no demonstrated DMA stream, FIFO-based producer/consumer pipeline or concurrent processing of adjacent decisions.
+
+\input{transaction}
+\section{Shared accelerator microarchitecture}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw,align=center,minimum height=7mm},>=Stealth]
+\node[box](x){Input sample RAM};
+\node[box,right=3mm of x](w){CNN weights / resident DFT banks};
+\node[box,below=5mm of w](mac){16 signed MAC lanes\\registered reads and products};
+\node[box,below=5mm of mac](acc){Lane accumulators};
+\node[box,below left=4mm and -6mm of acc](raw){C1/C2\\raw sums};
+\node[box,below right=4mm and -5mm of acc](log){C3 pair reduction\\power and Q12 log};
+\draw[->](x)|-(mac);\draw[->](w)--(mac);\draw[->](mac)--(acc);\draw[->](acc)--(raw);\draw[->](acc)--(log);
+\end{tikzpicture}\caption{One signed sample feeds multiple coefficient lanes. The result path depends on the requested operation.}\label{fig:core}\end{figure}
+In C1, each lane applies a different output filter to the same CNN input window. Splitting the weight memory across lanes supplies distinct coefficients while broadcasting the sample. Each lane retains its own sum across taps. The HLS prototype expresses this organization with complete lane partitioning, inner-loop unrolling and a requested tap-loop initiation interval of one. The archived top-level synthesis summary leaves the variable trip-count interval unspecified. The deployed datapath is SystemVerilog; its command duration includes memory reads, pipeline fill and drain, and any spectral postprocessing \cite{hls,rtl}.
+
+C2 exploits a mathematical similarity. A DFT bin needs a cosine and a sine projection of the same samples. Pair adjacent lanes and sixteen lanes produce eight complex bins; three groups cover all 24. For each channel the CPU computes a scale from the maximum absolute sample and converts the frame to signed 16-bit values. A zero-valued channel has a defined fallback scale. Quantized sine and cosine weights use a common scale. C2 returns wide sums to software, where rescaling precedes squaring, summation and log conversion. Sharing the CNN datapath avoids instantiating a second set of multipliers. The price is repeated operand staging across channel and group loops.
+
+C3 changes the traversal order and the lifetime of coefficients. Three local groups of $16\times128$ coefficients require 12 KiB at two bytes per coefficient. Loading these once leaves the regular CNN weight banks available between frames. The CPU can now stage one channel window and use it across all groups. Eight pairs of accumulators feed a shared power/log unit (Fig.~\ref{fig:core}). It aligns magnitudes with a common right shift, squares them, adds power and approximates the fractional logarithm using 256 entries. Exponent restoration accounts for the squared shift. Q12 outputs occupy one word per bin. The explicit zero-power sentinel lets software implement the same unit-power floor after scale correction.
+
+A resident group uses 130 MAC pipeline cycles for 128 taps and nine postprocessing cycles for each of eight bins, totaling 202 busy cycles. Eight frames, 18 channels and three groups therefore add 87,264 cycles to the 209,856 CNN cycles, predicting 297,120. The C3 board counter returns that count on every steady decision. The 16-way concurrency is within a dot product; the 202-cycle command and the one-second input hop represent different levels of throughput.
+\section{Replay protocol and experimental controls}
+We used the four-record release and its recorded FPGA UART captures \cite{board}. The release associates each input with its recording, split, start offset and checksum. The runner programs the FPGA, downloads the ELF and transfers the selected replay to DDR before resuming the processor. The dashboard exposes the same workflow through a local browser and an SSH connection to the lab machine. It captures UART and debugger output and labels historical results separately from a live run. Timing begins within firmware. SSH, browser updates, programming and transfer of the original file into DDR are outside the decision boundary. Operand staging across AXI during inference is inside it.
+
+Each timing row identifies the mode, decision index, clock, four mutually exclusive cycle categories and total. For every capture we checked that the component sum equals total cycles, the source is the board, the match flag is set and the indices run from zero through 27. We converted cycles $c$ to milliseconds with $1000c/f$, checking the recorded $f=100$ MHz on each row. We retained decision zero separately because the first window and initialization differ from later hops. The median and linearly interpolated 95th percentile use indices 1--27 within each clip. Alarm evaluation uses all 28 decisions. A decision period contributes a positive ground-truth label when at least half its newest second overlaps an annotated seizure. Adjacent windows share signal history; their labels should not be treated as independent patient observations.
+
+\begin{table}[t]\centering\caption{Held-out recording chb01\_26. First, median and p95 decision times are in milliseconds. Energy uses a common on-chip power estimate.}\label{tab:perf}
+\begin{tabular}{lrrrrr}
+Mode & First & Median & p95 & Speedup & J/decision\\\hline
+\input{tables/performance}
+\end{tabular}\end{table}
+Table~\ref{tab:perf} shows why completion markers alone are insufficient. All four configurations finish the clip, but C0 falls behind a one-second arrival interval. C1 and C2 meet it in steady operation, although their first decisions take longer. C3 also processes its first window in less than a second once its input is available. The reciprocal of the held-out steady median gives nominal processing capacities of 0.82, 1.32, 1.48 and 1.85 decisions/s respectively. These are capacities inferred from compute time. The replay does not measure sensor acquisition or continuous multi-hour service under competing loads.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/performance_comparison}\caption{Independent board medians for all four recordings. Curves nearly coincide. The dashed line marks the one-second decision hop.}\label{fig:latency}\end{figure}
+The four curves in Fig.~\ref{fig:latency} nearly coincide because the processing schedule advances through the same tensor dimensions and frame count for each clip. C3 medians span 539.7--542.4 ms. This agreement supports reproducibility across these inputs; it says little about false alarms during long seizure-free periods. The selection deliberately begins shortly before an annotated event. Two recordings contributed training excerpts, one a validation excerpt and only chb01\_26 a held-out test excerpt. A split by recording still shares a patient across partitions of the dataset.
+
+\begin{table}[t]\centering\caption{Window-level alarm agreement with annotations. Counts apply to each of the four modes.}\label{tab:quality}
+\begin{tabular}{llrrrrr}
+Record & Split & TP & TN & FP & FN & Correct\\\hline
+03 & Training &16&11&0&1&27/28\\
+04 & Training &17&10&1&0&27/28\\
+15 & Validation &15&11&0&2&26/28\\
+26 & Held out &15&11&0&2&26/28
+\end{tabular}\end{table}
+Table~\ref{tab:quality} distinguishes two independent acceptance questions. C1 reproduces C0 logits and alarms. C2 and C3 change spectral arithmetic, so identical smoothed alarms are the board-level acceptance criterion. An independent native C replay checks those alarms and scores to within 0.0001 on the four clips. On the longer host validation run, C3 and C0 agree on alarms across 3590 decisions; their AUROCs were 0.996838 and 0.996831 respectively \cite{c3}. Agreement with C0 verifies implementation consistency. Agreement with annotations assesses the model. A bit-exact accelerator can reproduce a false negative.
+
+\input{verification}
+\section{Where the time went}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/execution_timeline}\caption{Held-out timing decomposition. Segments are medians of individually measured categories. Their sum can differ slightly from the median total.}\label{fig:breakdown}\end{figure}
+The transition from C1 to C2 widens the partition but increases staging time from 125.6 to 187.1 ms. C2 still saves 83.9 ms overall because less projection work remains on the CPU. C3 then reduces staging to 137.8 ms and readback from 29.7 to 24.8 ms. Its resident schedule requires 2304 sample writes per frame, versus 6912 in C2. C2 loads 6144 coefficients per frame; C3 pays that cost once at startup. Returning a single word per bin reduces spectral reads from 1728 to 432 per frame. These counts follow the loop bounds; AXI bus occupancy was not instrumented.
+
+Figure~\ref{fig:breakdown} also constrains the next optimization. For C3, 137.8 ms staging and 24.8 ms readback together account for about 30\% of the median. The 375.1 ms residual includes host work and control overhead. It cannot be assigned entirely to polling. Removing all 2.97 ms of accelerator busy time while holding everything else fixed would improve a 540.8 ms decision by less than 1\%. In contrast, a hypothetical removal of both staging and readback would leave roughly 378 ms, assuming unchanged software and no new overhead. That bound is not a performance prediction for DMA: descriptors, synchronization and an appropriate engine data interface would still be needed.
+
+For a baseline fraction $p$ accelerated by a local factor $s$ and incremental interface overhead $H$, Amdahl's model \cite{amdahl} gives
+\begin{equation}
+S=\left[(1-p)+p/s+H/T_0\right]^{-1}.
+\end{equation}
+Here $T_0$ measures a complete baseline decision. The measured system speedup already includes $H$, so adding measured AXI time again would double-count it. With nonnegative overhead and unlimited local acceleration, $p\geq1-1/S$. C1 therefore affected at least 37.6\% of baseline time under this model; C3 affected at least 55.6\%. The experiment does not independently identify $p$ and $s$. The stronger observation is the measured reduction of elapsed decision time despite an increase in busy cycles from C2 to C3.
+
+\section{Physical design and design space}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/design_space_exploration}\caption{Latency versus routed LUT count. Runtime modes share one image, giving a single area coordinate. C3 is the lowest-latency observed point at that area.}\label{fig:area}\end{figure}
+The mode sweep in Fig.~\ref{fig:area} controls for resource count. It cannot supply the minimum silicon area of four independently specialized SoCs. A second experiment did vary hardware: registering coefficient-memory reads changed the inferred storage in C3. Core LUT use fell from 5758 to 2244 while BRAM use increased from nine tiles to 17. The final core uses 18 DSPs. Capacity must therefore be judged in several resource dimensions. The design saved 3514 core LUTs at a cost of eight additional tiles; both implementations lack comparable board latency measurements as separately routed variants.
+
+\begin{table}[t]\centering\caption{Final XC7S50 system implementation. Timing figures are slack in ns.}\label{tab:area}
+\begin{tabular}{lrrr}Resource & Used & Available & Utilization\\\hline
+Slice LUT &16668&32600&51.13\%\\
+Registers &17695&65200&27.14\%\\
+BRAM tiles &36&75&48.00\%\\
+DSP48E1 &24&120&20.00\%\\\hline
+Check & Setup & Hold & Pulse width\\
+Worst slack & +0.194 & +0.019 & +0.187
+\end{tabular}\end{table}
+The archived placement report counts 16667 LUTs. The final implementation record counts 16668; Table~\ref{tab:area} uses the latter and distinguishes the two design stages \cite{c3,vendor}. Worst negative slack is positive for all three reported checks, with zero failing endpoints. This establishes closure under the saved design constraints. A maximum clock rate or overclocked board result would require a different experiment.
+
+Vivado's routed power model reports 1.020 W dynamic and 0.078 W device static, totaling 1.098 W. The report lists low confidence and no simulation activity file. Applying $E=P T$ to each mode's median gives the final column of Table~\ref{tab:perf}. Since all use the same assumed $P$, the estimated energy ratio follows the execution-time ratio exactly. The model does not establish that the CPU and accelerator draw equal average power during their respective phases. Neither board input energy nor idle-subtracted dynamic energy was measured.
+
+\section{Discussion and conclusion}
+A second accelerator dedicated to spectral analysis would consume additional resources and introduce another interface. NeuroEdge instead changes what crosses the existing interface. C2 demonstrates that the convolution dot-product engine can perform projections. C3 demonstrates that retaining coefficients and returning log power matters even when the MAC lanes are unchanged. Its lower latency at fixed routed area, alarm agreement on four excerpts and positive timing slack support choosing C3 for the demo.
+
+\subsection{What the measured trade-off supports}
+For a system whose only requirement is to finish a typical one-second hop on this image, C1 already clears the median deadline by about 240 ms. C1 also preserves logit identity with the baseline. C3 increases median headroom to about 459 ms, leaving more time for other processing, and its p95 of 542.2 ms stays close to its median in this short replay. The reason to select C3 is therefore available execution time and a shorter first decision. Improving annotation accuracy would require work on the inference or decision rule; selecting among these partitions gave the same alarms.
+
+The available counters narrow the scope of a useful follow-up. A burst-capable mover could amortize repeated MMIO writes, but an interface that still returns wide real and imaginary sums would preserve much of the C2 readback burden. Conversely, a larger coefficient store would be of limited benefit if the working set already fits for the duration of the replay. A controlled extension would first compare C3 under PIO and a new transfer mechanism while keeping the coefficient layout, input, clock and classifier fixed. Counting transferred bytes, CPU work performed during transfers, and end-to-end elapsed cycles would distinguish bandwidth improvement from overlap. Any speedup would need to include descriptor setup, ownership transitions and cache maintenance.
+
+\subsection{Limits of the comparison}
+The first decision, steady processing time and signal-to-alarm delay answer different questions. Removing warm-up yields a stable comparison of the recurring computation but hides initialization costs that matter for short-lived deployments. Conversely, reporting only the first output would penalize one-time preload across the entire run. Reporting both in Table~\ref{tab:perf} makes that choice explicit. The board logs establish functional replay on the Urbana; they do not test analog acquisition, USB meter power, interrupt latency, or continuous operation under a competing application.
+
+The next discriminating experiments would measure power during each mode, separate CPU-stage time from polling, and compare repeated long replays with the same decision boundaries. A streaming or burst interface would need a new transport and controlled measurements of CPU availability. The present result is narrower and directly reproducible: the common routed image processed the held-out decision in 540.8 ms median, compared with 1218.0 ms in software, with all 28 smoothed alarms preserved.
+
+\section*{Use of Generative AI}
+OpenAI Codex and ChatGPT assisted with software and RTL development, debugging, build automation, log analysis, figures and report drafting. This support helped iterate across the Python, C, RTL and board interfaces. The quantitative claims can be checked against archived UART captures, native C comparisons and implementation reports in the project repository \cite{board,vendor}. The analysis accompanying this paper recomputes statistics from archived runs.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
