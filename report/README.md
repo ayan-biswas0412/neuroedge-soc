@@ -1,7 +1,12 @@
-# Final technical report
+# NeuroEdge research manuscript
 
-[Compiled PDF](output/NeuroEdge_SoC_Final_Report.pdf) · [Overleaf ZIP](output/NeuroEdge_SoC_Overleaf.zip) · [Submission hardware and live demo](../submission/README.md)
+[Research PDF](output/NeuroEdge_Research_Paper.pdf) · [Upload to Overleaf](output/NeuroEdge_Overleaf.zip) · [Architecture diagrams](figures/) · [FPGA archive and demo](../submission/README.md)
 
-Upload the ZIP as a new Overleaf project and compile main.tex with pdfLaTeX. For a local build install IEEEtran, its BibTeX style, and TikZ; run pdflatex main, bibtex main, then pdflatex main twice. Figures are prebuilt.
+From this directory run the following with Python, NumPy and Matplotlib. The first command verifies all four records; the second generates the research figures.
 
-From this directory, run `python3 scripts/analyze.py` with NumPy and Matplotlib installed. It reads the four archived UART captures, checks timing accounting and annotation counts, regenerates the metric CSVs, the performance table and four figures. Architecture drawings are TikZ in main.tex. The evidence manifest, rubric coverage, technical defense notes and author checklist are in analysis/.
+~~~sh
+python3 scripts/analyze.py
+python3 scripts/research_figures.py
+~~~
+
+The diagrams encode the verified RTL schedule and system topology. Measured plots read the generated CSVs. All figure assets for compilation are included in the ZIP. Compile main.tex with pdfLaTeX, BibTeX and two further pdfLaTeX passes using standard IEEEtran. The previous course manuscript and its matching source remain in output/.

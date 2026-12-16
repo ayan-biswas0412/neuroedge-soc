@@ -1,18 +1,6 @@
 \subsection{Following one command across the bus}
-The driver exposes control and operand storage through the same peripheral. Table~\ref{tab:regs} identifies the offsets needed to follow a transaction in a trace. On startup, the driver checks an implementation identifier and the reported lane count. A C3-specific capability word distinguishes the resident spectral path. These checks are important for a project with several earlier bitstreams that expose a similar control interface. A host built for resident banks cannot recover correct coefficients from a core that only implements the original weight aperture.
+The driver exposes control and operand storage through the same peripheral. The driver checks the implementation ID, lane count and C3 capability before accessing resident banks.
 
-\begin{table}[t]\centering\caption{Selected byte offsets from the SCE base address.}\label{tab:regs}
-\begin{tabular}{ll}
-Offset & Meaning\\\hline
-0x00 / 0x04 & Start or reset / status\\
-0x08 / 0x0C & Active taps / active lanes\\
-0x10 & Last command busy cycles\\
-0x18 / 0x1C & Free-running counter low / high\\
-0x28 / 0x2C & C3 capability / coefficient group\\
-0x1000 & Input sample aperture\\
-0x1800 / 0x1900 & Raw lane sums / Q12 spectral results\\
-0x2000 / 0xA000 & CNN weights / resident DFT banks
-\end{tabular}\end{table}
 For a CNN operation, the driver rejects invalid tap and lane counts and checks for a busy engine. It writes the shape and, on the first use of a weight tile, writes the lane-specific coefficients. It then transfers the samples and writes the start register. Hardware can use the same sample in every active lane, but software still writes one 32-bit MMIO word for each 16-bit sample. The distinction matters when estimating traffic: payload size in the algorithm is smaller than the total byte width of the corresponding register accesses. Neither number alone measures bus occupancy.
 
 The completion protocol distinguishes an idle core from a completed operation. The driver checks status bits after busy clears. For a dot product it reads two words per active lane and reconstructs the sign-extended result. The hardware accumulates into 48 bits; the software interface returns signed 64-bit values and explicitly handles the sign. A command with 288 signed 16-bit products has worst-case magnitude at most $288\times2^{30}$, below the range of a signed 48-bit accumulator. This headroom applies to the admitted dot-product length. Squaring a spectral accumulator has a different range, which motivates the common shift before spectral power evaluation.
